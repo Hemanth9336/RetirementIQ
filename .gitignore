@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Frontend and testing
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Local files
+*.log
+.DS_Store
+Thumbs.db
