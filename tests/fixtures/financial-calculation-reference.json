@@ -1,0 +1,415 @@
+{
+  "spec_version": "baseline-25x-v1-draft",
+  "requirements": [
+    "FR-01",
+    "FR-03",
+    "FR-04",
+    "NFR-01"
+  ],
+  "status": "Proposed validation bounds and output precision pending approval",
+  "success_cases": [
+    {
+      "id": "FIN-001",
+      "description": "Blueprint",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected": {
+        "years_to_retirement": 34,
+        "months_to_retirement": 408,
+        "monthly_effective_return": "0.007974140429",
+        "projected_corpus_inr": "58949977.83",
+        "monthly_expenses_at_retirement_inr": "253785.88",
+        "annual_expenses_at_retirement_inr": "3045430.62",
+        "required_corpus_inr": "76135765.40",
+        "funding_ratio_percent": "77.43",
+        "shortfall_inr": "17185787.57"
+      }
+    },
+    {
+      "id": "FIN-002",
+      "description": "Zero return and zero inflation",
+      "input": {
+        "current_age_years": 59,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "100000.00",
+        "monthly_contribution_inr": "1000.00",
+        "monthly_expenses_today_inr": "1000.00",
+        "annual_return": "0",
+        "annual_inflation": "0"
+      },
+      "expected": {
+        "years_to_retirement": 1,
+        "months_to_retirement": 12,
+        "monthly_effective_return": "0.000000000000",
+        "projected_corpus_inr": "112000.00",
+        "monthly_expenses_at_retirement_inr": "1000.00",
+        "annual_expenses_at_retirement_inr": "12000.00",
+        "required_corpus_inr": "300000.00",
+        "funding_ratio_percent": "37.33",
+        "shortfall_inr": "188000.00"
+      }
+    },
+    {
+      "id": "FIN-003",
+      "description": "Negative effective return",
+      "input": {
+        "current_age_years": 59,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "100000.00",
+        "monthly_contribution_inr": "0.00",
+        "monthly_expenses_today_inr": "1000.00",
+        "annual_return": "-0.10",
+        "annual_inflation": "0"
+      },
+      "expected": {
+        "years_to_retirement": 1,
+        "months_to_retirement": 12,
+        "monthly_effective_return": "-0.008741610955",
+        "projected_corpus_inr": "90000.00",
+        "monthly_expenses_at_retirement_inr": "1000.00",
+        "annual_expenses_at_retirement_inr": "12000.00",
+        "required_corpus_inr": "300000.00",
+        "funding_ratio_percent": "30.00",
+        "shortfall_inr": "210000.00"
+      }
+    },
+    {
+      "id": "FIN-004",
+      "description": "Zero expense target",
+      "input": {
+        "current_age_years": 59,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "1000.00",
+        "monthly_contribution_inr": "0.00",
+        "monthly_expenses_today_inr": "0.00",
+        "annual_return": "0",
+        "annual_inflation": "0"
+      },
+      "expected": {
+        "years_to_retirement": 1,
+        "months_to_retirement": 12,
+        "monthly_effective_return": "0.000000000000",
+        "projected_corpus_inr": "1000.00",
+        "monthly_expenses_at_retirement_inr": "0.00",
+        "annual_expenses_at_retirement_inr": "0.00",
+        "required_corpus_inr": "0.00",
+        "funding_ratio_percent": null,
+        "shortfall_inr": "0.00"
+      }
+    },
+    {
+      "id": "FIN-005",
+      "description": "Retirement at valuation",
+      "input": {
+        "current_age_years": 60,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "300000.00",
+        "monthly_contribution_inr": "1000.00",
+        "monthly_expenses_today_inr": "1000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected": {
+        "years_to_retirement": 0,
+        "months_to_retirement": 0,
+        "monthly_effective_return": "0.007974140429",
+        "projected_corpus_inr": "300000.00",
+        "monthly_expenses_at_retirement_inr": "1000.00",
+        "annual_expenses_at_retirement_inr": "12000.00",
+        "required_corpus_inr": "300000.00",
+        "funding_ratio_percent": "100.00",
+        "shortfall_inr": "0.00"
+      }
+    },
+    {
+      "id": "FIN-006",
+      "description": "Contribution timing, inflation and rounding",
+      "input": {
+        "current_age_years": 59,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "0.00",
+        "monthly_contribution_inr": "1000.00",
+        "monthly_expenses_today_inr": "1000.00",
+        "annual_return": "0.12",
+        "annual_inflation": "0.05"
+      },
+      "expected": {
+        "years_to_retirement": 1,
+        "months_to_retirement": 12,
+        "monthly_effective_return": "0.009488792935",
+        "projected_corpus_inr": "12646.50",
+        "monthly_expenses_at_retirement_inr": "1050.00",
+        "annual_expenses_at_retirement_inr": "12600.00",
+        "required_corpus_inr": "315000.00",
+        "funding_ratio_percent": "4.01",
+        "shortfall_inr": "302353.50"
+      }
+    },
+    {
+      "id": "FIN-007",
+      "description": "Deflation and no savings",
+      "input": {
+        "current_age_years": 59,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "0.00",
+        "monthly_contribution_inr": "0.00",
+        "monthly_expenses_today_inr": "1000.00",
+        "annual_return": "0",
+        "annual_inflation": "-0.05"
+      },
+      "expected": {
+        "years_to_retirement": 1,
+        "months_to_retirement": 12,
+        "monthly_effective_return": "0.000000000000",
+        "projected_corpus_inr": "0.00",
+        "monthly_expenses_at_retirement_inr": "950.00",
+        "annual_expenses_at_retirement_inr": "11400.00",
+        "required_corpus_inr": "285000.00",
+        "funding_ratio_percent": "0.00",
+        "shortfall_inr": "285000.00"
+      }
+    },
+    {
+      "id": "FIN-008",
+      "description": "Extreme supported inputs",
+      "input": {
+        "current_age_years": 18,
+        "retirement_age_years": 100,
+        "existing_savings_inr": "1000000000.00",
+        "monthly_contribution_inr": "100000000.00",
+        "monthly_expenses_today_inr": "100000000.00",
+        "annual_return": "0.30",
+        "annual_inflation": "0.25"
+      },
+      "expected": {
+        "years_to_retirement": 82,
+        "months_to_retirement": 984,
+        "monthly_effective_return": "0.022104450594",
+        "projected_corpus_inr": "12178860553523733557.45",
+        "monthly_expenses_at_retirement_inr": "8843436600416711.30",
+        "annual_expenses_at_retirement_inr": "106121239205000535.56",
+        "required_corpus_inr": "2653030980125013388.92",
+        "funding_ratio_percent": "459.05",
+        "shortfall_inr": "0.00"
+      }
+    },
+    {
+      "id": "FIN-009",
+      "description": "Zero balance and zero target",
+      "input": {
+        "current_age_years": 59,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "0.00",
+        "monthly_contribution_inr": "0.00",
+        "monthly_expenses_today_inr": "0.00",
+        "annual_return": "0",
+        "annual_inflation": "0"
+      },
+      "expected": {
+        "years_to_retirement": 1,
+        "months_to_retirement": 12,
+        "monthly_effective_return": "0.000000000000",
+        "projected_corpus_inr": "0.00",
+        "monthly_expenses_at_retirement_inr": "0.00",
+        "annual_expenses_at_retirement_inr": "0.00",
+        "required_corpus_inr": "0.00",
+        "funding_ratio_percent": null,
+        "shortfall_inr": "0.00"
+      }
+    },
+    {
+      "id": "FIN-010",
+      "description": "Positive unrounded target below half a paise retains a ratio",
+      "input": {
+        "current_age_years": 18,
+        "retirement_age_years": 100,
+        "existing_savings_inr": "1.00",
+        "monthly_contribution_inr": "0.00",
+        "monthly_expenses_today_inr": "0.01",
+        "annual_return": "0",
+        "annual_inflation": "-0.10"
+      },
+      "expected": {
+        "years_to_retirement": 82,
+        "months_to_retirement": 984,
+        "monthly_effective_return": "0.000000000000",
+        "projected_corpus_inr": "1.00",
+        "monthly_expenses_at_retirement_inr": "0.00",
+        "annual_expenses_at_retirement_inr": "0.00",
+        "required_corpus_inr": "0.00",
+        "funding_ratio_percent": "188361.86",
+        "shortfall_inr": "0.00"
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "id": "FIN-101",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 25,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "retirement_age_before_current_age"
+    },
+    {
+      "id": "FIN-102",
+      "input": {
+        "current_age_years": 26.5,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "invalid_age"
+    },
+    {
+      "id": "FIN-103",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "-1.00",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "annual_return_out_of_range"
+    },
+    {
+      "id": "FIN-104",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "-1.00"
+      },
+      "expected_error": "annual_inflation_out_of_range"
+    },
+    {
+      "id": "FIN-105",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "-0.01",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "amount_out_of_range"
+    },
+    {
+      "id": "FIN-106",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "1000000000.01",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "amount_out_of_range"
+    },
+    {
+      "id": "FIN-107",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "NaN",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "invalid_decimal"
+    },
+    {
+      "id": "FIN-108",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "0.001",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "invalid_money_precision"
+    },
+    {
+      "id": "FIN-109",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 60,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.300001",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "annual_return_out_of_range"
+    },
+    {
+      "id": "FIN-110",
+      "input": {
+        "current_age_years": 26,
+        "retirement_age_years": 101,
+        "existing_savings_inr": "500000.00",
+        "monthly_contribution_inr": "15000.00",
+        "monthly_expenses_today_inr": "35000.00",
+        "annual_return": "0.10",
+        "annual_inflation": "0.06"
+      },
+      "expected_error": "invalid_age"
+    }
+  ],
+  "proposed_drawdown_cases": [
+    {
+      "id": "DRAW-001",
+      "retirement_age_years": 60,
+      "planning_end_age_years": 62,
+      "monthly_expenses_at_retirement_inr": "1000.00",
+      "annual_post_retirement_return": "0",
+      "annual_post_retirement_inflation": "0.10",
+      "expected_withdrawals": 24,
+      "expected_required_corpus_inr": "25200.00"
+    },
+    {
+      "id": "DRAW-002",
+      "retirement_age_years": 60,
+      "planning_end_age_years": 62,
+      "monthly_expenses_at_retirement_inr": "1000.00",
+      "annual_post_retirement_return": "0.12",
+      "annual_post_retirement_inflation": "0",
+      "expected_withdrawals": 24,
+      "expected_required_corpus_inr": "21373.23"
+    },
+    {
+      "id": "DRAW-003",
+      "retirement_age_years": 60,
+      "planning_end_age_years": 59,
+      "monthly_expenses_at_retirement_inr": "1000.00",
+      "annual_post_retirement_return": "0",
+      "annual_post_retirement_inflation": "0",
+      "expected_error": "planning_end_age_must_exceed_retirement_age"
+    }
+  ]
+}
