@@ -1,0 +1,25 @@
+# Review actual no-card eligibility and obtain deployment approval before importing.
+services:
+  - type: web
+    name: retirementiq-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health/ready
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+  - type: web
+    name: retirementiq-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: VITE_API_BASE_URL
+        sync: false
