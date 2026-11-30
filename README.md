@@ -11,8 +11,8 @@ RetirementIQ is a retirement planning and financial simulation project for the G
 | Database | PostgreSQL, SQLAlchemy |
 | Testing | Pytest, Vitest, Playwright |
 | Optional AI assistant | OpenAI API |
-| Infrastructure | Docker, GitHub Actions, Azure Container Apps |
-| Monitoring | Azure Application Insights |
+| Infrastructure | Docker, GitHub Actions, Render Static Site and Free Web Service |
+| Monitoring | Sanitized hosting logs and health checks |
 
 ## Project layout
 
@@ -26,4 +26,24 @@ RetirementIQ is a retirement planning and financial simulation project for the G
 | `codex-evidence/` | Sanitized challenge evidence |
 | `.github/workflows/` | Continuous integration and deployment workflows |
 
-Phase 0 establishes the project structure. Local run commands will be documented when the first runnable components are available.
+Guest-first P0 provides a deterministic calculator and one-change comparison. The optional account, database and AI capabilities are deferred.
+
+## Local development
+
+From the repository root, use Python 3.12 and Node.js 22. Start the API, then run the frontend in a second terminal. No environment file is required for local use.
+
+```powershell
+py -3.12 -m venv .venv
+& .venv/Scripts/python.exe -m pip install -r backend/requirements-dev.txt
+& .venv/Scripts/python.exe -m uvicorn backend.main:app --no-access-log
+```
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the Vite URL printed in your terminal. Run Python tests with `& .venv/Scripts/python.exe -m pytest` at the root, and `npm test` and `npm run build` in frontend. With the API running and the frontend production build completed, install Chromium using `npx playwright install chromium` and run `npm run test:e2e` in frontend. For the container API use `docker compose up --build`.
+
+The [zero-cost deployment strategy](docs/deployment-strategy.md) describes Render configuration and the external approval gate.

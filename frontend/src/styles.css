@@ -1,0 +1,21 @@
+@import "tailwindcss";
+:root{font-family:Inter,system-ui,sans-serif;color:#152438;background:#f4f7fa;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #c8d3dd}
+header strong{font-size:1.25rem;letter-spacing:-.03em} a{color:#075b55;text-decoration:underline}
+.wrap{max-width:75rem;margin:auto;padding-inline:clamp(1rem,3vw,2rem)}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;font-weight:750;letter-spacing:-.045em}
+h2{font-size:1.25rem;font-weight:720;margin-bottom:.8rem}h3{font-weight:720}
+.intro{max-width:43rem;margin:.85rem 0 1rem;color:#42566c}
+.panel{background:#fff;border:1px solid #c8d3dd;border-radius:1rem;padding:clamp(1rem,2.8vw,1.6rem);min-width:0}
+.panel-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.8rem}
+.field{display:grid;gap:.3rem;align-content:start;min-width:0}.field label,dt{font-weight:640}
+input,select{width:100%;min-height:44px;border:1px solid #687d91;border-radius:.45rem;padding:.55rem .7rem;background:white}
+input[aria-invalid=true]{border-color:#9f251e}.validation{color:#9f251e}
+button{min-height:44px;border-radius:.45rem;padding:.5rem .9rem;font-weight:650;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}.primary{background:#075b55;color:white;margin-top:1rem}.secondary{color:#075b55;border:1px solid #075b55}
+:focus-visible{outline:3px solid #124f9c;outline-offset:3px}
+small,.basis{color:#42566c}.basis{margin:.5rem 0}
+.metrics{display:grid;gap:.55rem;margin:.8rem 0}.metrics div{background:#f4f7fa;border-radius:.45rem;padding:.55rem .7rem;min-width:0}.metrics dd{font-weight:750;font-size:1.18rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metrics dt{font-size:.88rem;color:#42566c}
+.notice{border-left:4px solid #9f251e;background:#fff;padding:.7rem;margin:.6rem 0}.notice ul{list-style:disc;padding-left:1.3rem}
+.status{min-height:1.5rem;margin-bottom:.5rem}.compare-form{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:.75rem 0}.compare-form .field{flex:1 1 12rem}.compare-form button{margin-top:0}
+.skip{position:absolute;left:1rem;top:-6rem;background:white;padding:.5rem;z-index:5}.skip:focus{top:1rem}.chart{min-width:0}
