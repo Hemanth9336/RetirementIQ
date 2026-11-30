@@ -11,3 +11,5 @@ Add one row per task. Link the evidence record containing the sanitized prompt. 
 | RIQ-E0005 | Build | Zero-cost guest-first Build | [Evidence](04-build/RIQ-E0005-guest-first-local-build.md) | Local verification passed |
 | RIQ-E0006 | Test | Guest-first local test execution | [Evidence](05-test/RIQ-E0006-test.md) | Local tests passed |
 | RIQ-E0007 | Review | Security and release readiness review | [Evidence](06-review/RIQ-E0007-review.md) | Release blocked |
+| RIQ-E0008 | Review | Local commit and regression verification | [Evidence](06-review/RIQ-E0008-local-commit-verification.md) | Local commits verified; release blocked |
+| RIQ-E0009 | Review | Public repository security and destination preflight | [Evidence](06-review/RIQ-E0009-publication-preflight.md) | Publication blocked |

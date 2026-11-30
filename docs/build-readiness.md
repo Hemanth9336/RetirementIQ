@@ -49,3 +49,7 @@ Proposed design closure commit: `docs: finalize guest-first design and zero-cost
 GitHub CLI authentication was rechecked as Hemanth9336. See the [release checklist](release-checklist.md) for the current local and external outcomes. Azure, paid services, PostgreSQL and OpenAI are outside guest-first P0. Never treat a local test run as GitHub or Render verification.
 
 Latest local suite passed 46 Python, 2 Vitest and 6 Chromium tests, fresh installs, production TypeScript/Vite build and Docker smoke. **RELEASE BLOCKED** for hosted CI and deployment eligibility/verification. Separate approvals are required before commit, push or deploy. See [Test evidence](../codex-evidence/05-test/RIQ-E0006-test.md) and [Review evidence](../codex-evidence/06-review/RIQ-E0007-review.md).
+
+## GitHub publication preflight
+
+The [history audit](../codex-evidence/06-review/RIQ-E0009-publication-preflight.md) found a workstation path and personal email in the existing history. The authorized publishing sequence stopped at the public disclosure gate. GitHub authenticated as Hemanth9336 and returned HTTP 404 for the approved repository lookup. No repository, origin, push, or Actions run was created. Render account eligibility remains unverified.

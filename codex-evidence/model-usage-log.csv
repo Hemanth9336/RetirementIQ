@@ -6,3 +6,5 @@ RIQ-E0004,,Design,,,,,pending verification,03-design/RIQ-E0004-guest-first-closu
 RIQ-E0005,,Build,,,,,pending verification,04-build/RIQ-E0005-guest-first-local-build.md
 RIQ-E0006,,Test,,,,,pending verification,05-test/RIQ-E0006-test.md
 RIQ-E0007,,Review,,,,,pending verification,06-review/RIQ-E0007-review.md
+RIQ-E0008,,Review,,,,,pending verification,06-review/RIQ-E0008-local-commit-verification.md
+RIQ-E0009,,Review,,,,,pending verification,06-review/RIQ-E0009-publication-preflight.md

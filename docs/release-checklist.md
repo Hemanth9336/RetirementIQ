@@ -16,3 +16,7 @@
 | Commit, push, and deployment approval | Review the [proposed commits](reviews/proposed-commits.md). Commit only after approval. Push and deploy require separate approval. |
 
 No account, database, saved-state or AI feature is part of the guest release. Keep synthetic data in tests and evidence. Record precise outcomes and candidate identifiers before closing release gates.
+
+## Public history blocker
+
+**Blocked before GitHub creation and push.** The existing history contains a workstation path and personal email. Review the [audit evidence](../codex-evidence/06-review/RIQ-E0009-publication-preflight.md) and obtain a separate decision about publication of those values or a sanitized publication history.
