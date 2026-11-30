@@ -53,3 +53,7 @@ Latest local suite passed 46 Python, 2 Vitest and 6 Chromium tests, fresh instal
 ## GitHub publication preflight
 
 The [history audit](../codex-evidence/06-review/RIQ-E0009-publication-preflight.md) found a workstation path and personal email in the existing history. The authorized publishing sequence stopped at the public disclosure gate. GitHub authenticated as Hemanth9336 and returned HTTP 404 for the approved repository lookup. No repository, origin, push, or Actions run was created. Render account eligibility remains unverified.
+
+## Publication copy
+
+The separate publication checkout passed 54 local regressions, TypeScript, the Vite build and Docker smoke. The original history remains private. The [public organizer page](https://www.geeksforgeeks.org/build-with-codex) does not settle whether sanitized Git history is accepted. Hosted verification has not started.

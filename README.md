@@ -47,3 +47,7 @@ npm run dev
 Open the Vite URL printed in your terminal. Run Python tests with `& .venv/Scripts/python.exe -m pytest` at the root, and `npm test` and `npm run build` in frontend. With the API running and the frontend production build completed, install Chromium using `npx playwright install chromium` and run `npm run test:e2e` in frontend. For the container API use `docker compose up --build`.
 
 The [zero-cost deployment strategy](docs/deployment-strategy.md) describes Render configuration and the external approval gate.
+
+## License
+
+Original RetirementIQ code is available under the [MIT License](LICENSE). Dependencies retain their [upstream terms](docs/reviews/publication-license-review.md).

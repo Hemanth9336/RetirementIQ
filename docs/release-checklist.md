@@ -20,3 +20,7 @@ No account, database, saved-state or AI feature is part of the guest release. Ke
 ## Public history blocker
 
 **Blocked before GitHub creation and push.** The existing history contains a workstation path and personal email. Review the [audit evidence](../codex-evidence/06-review/RIQ-E0009-publication-preflight.md) and obtain a separate decision about publication of those values or a sanitized publication history.
+
+## Sanitized publication candidate
+
+Privacy issues were addressed in this separate checkout. Local regressions passed. **RELEASE BLOCKED** pending organizer verification of the sanitized history, followed by hosted CI, no-card Render eligibility, authorized deployment, hosted smoke and any required human financial sign-off. [Publication evidence](../codex-evidence/06-review/RIQ-E0010-sanitized-publication.md)
