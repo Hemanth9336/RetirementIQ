@@ -1,0 +1,8 @@
+evidence_id,observed_at,lifecycle_stage,actual_model,actual_reasoning_effort,selection_reason,verification_source,verification_status,evidence_path
+RIQ-E0001,,Understand,,,,,pending verification,01-understand/RIQ-E0001-problem-analysis.md
+RIQ-E0002,,Understand,,,,,pending verification,01-understand/RIQ-E0002-financial-methodology.md
+RIQ-E0003,,Design,,,,,pending verification,03-design/RIQ-E0003-system-architecture.md
+RIQ-E0004,,Design,,,,,pending verification,03-design/RIQ-E0004-guest-first-closure.md
+RIQ-E0005,,Build,,,,,pending verification,04-build/RIQ-E0005-guest-first-local-build.md
+RIQ-E0006,,Test,,,,,pending verification,05-test/RIQ-E0006-test.md
+RIQ-E0007,,Review,,,,,pending verification,06-review/RIQ-E0007-review.md

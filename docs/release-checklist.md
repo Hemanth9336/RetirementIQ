@@ -1,0 +1,18 @@
+# RetirementIQ release checklist
+
+**Assessment: RELEASE BLOCKED.** Local verification and external release are separate gates. The owner requires zero mandatory infrastructure cost.
+
+| Gate | Status and evidence |
+| --- | --- |
+| Canonical repository and Phase 0 history | Verified. OneDrive root, commits local milestone 1 and local milestone 2, and an empty staging area were checked. |
+| Guest-first scope and financial contract | Verified locally. See [independent financial validation](reviews/financial-validation.md). Required independent human/domain review, where applicable under the threat model, remains pending. |
+| Automated checks, clean install and local smoke | Passed locally. Clean installs, 46 Python, 2 Vitest and 6 Chromium cases, production build and Docker smoke. See the [test execution report](reviews/test-execution.md). |
+| Security, privacy, dependencies and performance | See [security and code review](reviews/security-and-code-review.md). Hosted log redaction, cold-start behavior and resource use remain unverified. |
+| Codex configuration | Requested settings documented. Active model and reasoning effort remain unverified. |
+| GitHub authentication | Verified as Hemanth9336. |
+| GitHub Actions | [Workflow prepared](reviews/github-actions-readiness.md). Await first successful hosted run on the approved candidate. |
+| Render ₹0 eligibility | [Configuration prepared](reviews/zero-cost-deployment-readiness.md). Account no-card eligibility and workspace quotas remain unverified. Stop if billing, a paid trial, or paid resources are required. |
+| Public smoke and rollback | Pending authorized deployment. Verify exact origins, HTTPS subdomains, cold retry, provider log safety and rollback. |
+| Commit, push, and deployment approval | Review the [proposed commits](reviews/proposed-commits.md). Commit only after approval. Push and deploy require separate approval. |
+
+No account, database, saved-state or AI feature is part of the guest release. Keep synthetic data in tests and evidence. Record precise outcomes and candidate identifiers before closing release gates.

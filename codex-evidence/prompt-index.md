@@ -1,0 +1,13 @@
+# Prompt index
+
+Add one row per task. Link the evidence record containing the sanitized prompt. Record related follow-up prompts in that record.
+
+| Evidence ID | Lifecycle stage | Task or prompt title | Evidence record | Status |
+| --- | --- | --- | --- | --- |
+| RIQ-E0001 | Understand | Problem analysis and user research | [Evidence](01-understand/RIQ-E0001-problem-analysis.md) | Draft delivered |
+| RIQ-E0002 | Understand | Financial calculation specification | [Evidence](01-understand/RIQ-E0002-financial-methodology.md) | Draft delivered |
+| RIQ-E0003 | Design | System architecture | [Evidence](03-design/RIQ-E0003-system-architecture.md) | Draft delivered |
+| RIQ-E0004 | Design | Guest-first closure and readiness | [Evidence](03-design/RIQ-E0004-guest-first-closure.md) | Build gate blocked |
+| RIQ-E0005 | Build | Zero-cost guest-first Build | [Evidence](04-build/RIQ-E0005-guest-first-local-build.md) | Local verification passed |
+| RIQ-E0006 | Test | Guest-first local test execution | [Evidence](05-test/RIQ-E0006-test.md) | Local tests passed |
+| RIQ-E0007 | Review | Security and release readiness review | [Evidence](06-review/RIQ-E0007-review.md) | Release blocked |
