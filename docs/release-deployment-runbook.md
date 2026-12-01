@@ -36,3 +36,24 @@ Record run time, tested application SHA, both HTTPS origins and deployment IDs. 
 | Rollback | Record the first known-good deploy and configuration for each service. Verify rollback options before release. After rollback, rerun the same HTTPS, FIN-001, comparison, CORS and privacy checks. On first-deploy failure, stop release if no known-good revision exists. |
 
 Keep local benchmark values separate from hosted observations. Do not generate keep-alive traffic. Record any unobservable metric as unverified.
+
+## Official Render terms checked 2026-12-01 IST
+
+Render lists a $0 Free Web Service compute plan with 0.1 CPU and 512 MB RAM, and free static sites. Web services use provider subdomains and managed HTTPS. Configure the container to bind to 0.0.0.0 on the provider PORT. The Free Web Service has a shared 750-instance-hour monthly workspace allowance and can sleep after 15 idle minutes. The published Hobby workspace allowances are 5 GB outbound bandwidth and 500 Starter build minutes per month. Without a card, Render documents suspension or blocked new builds when the relevant quota is exhausted. These figures describe the public plans. Actual workspace eligibility, billing state, plan, GitHub access and remaining allowances require dashboard verification.
+
+[Free services](https://render.com/docs/free) · [Compute plans](https://render.com/docs/compute-plans) · [Web services](https://render.com/docs/web-services) · [Bandwidth](https://render.com/docs/outbound-bandwidth) · [Build pipeline](https://render.com/docs/build-pipeline) · [Blueprint fields](https://render.com/docs/blueprint-spec)
+
+## Final cost-control checklist
+
+The mandatory infrastructure target is INR 0 per month. This excludes the owner's existing computer, internet, electricity and any existing personal ChatGPT subscription. The deployed app has no ChatGPT or OpenAI subscription requirement.
+
+| Resource | Target and release check |
+| --- | --- |
+| React, TypeScript, Tailwind, Python, FastAPI and the financial engine | INR 0 through open-source tooling and local deterministic calculation. No external calculation API. |
+| Render frontend and backend | INR 0 subject to the actual workspace offering a free Static Site and Free Docker Web Service without a required card, billing or trial. Check remaining quotas before provisioning. |
+| Domain, HTTPS and monitoring | INR 0 using provider subdomains, managed TLS, included logs and on-demand health checks. No custom paid domain, monitoring subscription or keep-alive workflow. |
+| GitHub and Actions | INR 0 using the public source repository and standard hosted runners within applicable free-use limits. |
+| Docker | INR 0 subject to the owner's applicable Docker license eligibility. The local fallback has no cloud runtime requirement. |
+| Azure, PostgreSQL and OpenAI API | None are required or provisioned by the application or its delivery configuration. |
+
+The next repository action is to review and approve publication of the separate Ship packaging, Automate workflow and final evidence changes, then verify CI on the resulting public SHA. In parallel, finish Render sign-in and obtain independent financial sign-off. Stop before service creation until workspace eligibility and separate deployment approval are recorded. The organizer's eligibility and evaluation requirements remain unverified.

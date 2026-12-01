@@ -49,6 +49,8 @@ docker build -t retirementiq:local .
 docker run --rm -e PORT=8000 -p 127.0.0.1:8000:8000 retirementiq:local
 ```
 
+To start both services together, use the [portable Docker release](docs/portable-docker-release.md).
+
 ## Run tests
 
 From the repository root run `& .venv/Scripts/python.exe -m pytest`. In frontend/ run `npm test` and `npm run build`. With the API running and the frontend built, run `npx playwright install chromium` and `npm run test:e2e` in frontend/. The [verified workflow](https://github.com/Hemanth9336/RetirementIQ/actions/runs/46686028272) passed 101 Pytest, 2 Vitest and 6 Chromium tests. Docker smoke was verified locally.

@@ -1,0 +1,9 @@
+# RIQ-E0021 Portable release and Ship preparation
+
+- **Stage and date** Ship, 2026-12-01 IST. Requested GPT-6.2-Sol Medium for packaging and release notes, GPT-6.2-Astra High for hosting review. Actual model and effort unverified.
+- **Scope** The sanitized public checkout at fb5a0ef1b13b6606020f516565d1032679ed1ce1 remains active. The original private repository was not used for publication. No application logic, dependencies or Render Blueprint changed.
+- **Files** Local Compose with two health checks, multi-stage frontend Dockerfile, allowlisted Docker context and unprivileged NGINX proxy, Windows portable setup, README link, public-plan runbook entry and draft changelog.
+- **Executed** Docker Compose config validation and up with build and wait using a dedicated local project. The frontend image ran npm ci and strict TypeScript/Vite build. Both services reported healthy. Served the frontend on loopback, verified API readiness and liveness, then used the frontend proxy to verify FIN-001 corpus INR 58,949,977.83 with no-store and the age-61 variant INR 65,033,083.66. Stopped and removed only the temporary Compose project containers and network.
+- **Hosting review** Checked official Render free service, compute, bandwidth, build pipeline and web service documentation. The public limits are documented in the runbook. Payment status, quota balance, workspace eligibility and GitHub integration remain unverified.
+- **Decision** Runnable local release verified. Live frontend and backend URL requirements remain unverified and blocked. Independent financial sign-off, no-card eligibility and separate deployment approval are pending. Draft v1.0.0 release notes prepared. No tag, GitHub Release, push, billing, cloud resources or deployment.
+- **Git** Packaging and draft notes await approval. Proposed subject: chore: package stateless application with Docker.

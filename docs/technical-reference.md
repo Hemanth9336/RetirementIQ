@@ -38,3 +38,16 @@ The two POST routes are /api/v1/projections and /api/v1/scenario-comparisons. Bo
 | VITE_API_BASE_URL | Frontend build-time API origin for separate hosted origins. Leave empty for the local proxy. |
 
 Accounts and durable private scenarios require identity and data retention controls. They are outside the approved ₹0 release. PostgreSQL and paid AI dependencies remain deferred. The [Render deployment runbook](release-deployment-runbook.md) covers the planned static frontend and Docker backend, with provider HTTPS and auto-deploy disabled. Hosting and external privacy checks remain pending.
+
+## Repository layout for this release
+
+| Area | Actual path and role |
+| --- | --- |
+| Frontend | frontend/src/ contains the React entry point, utilities and Vitest coverage. Browser tests live in frontend/e2e/. The portable frontend image uses frontend/Dockerfile. |
+| Backend | backend/ contains FastAPI routes, schemas, settings, middleware and the independent finance module. The app entry point is backend.main:app. Dependencies are pinned in backend/requirements.txt and backend/requirements-dev.txt. The backend image uses the root Dockerfile. |
+| Shared tests | tests/ contains Python unit and API suites. tests/fixtures/ contains the independent financial fixtures. |
+| Packaging | Root compose.yaml packages local services. Root render.yaml is the planned Render Blueprint. Neither requires a separate Compose filename alias. |
+| Documentation | docs/build-readiness.md is the existing readiness report. docs/adr/ preserves design decisions. |
+| Evidence and tools | codex-evidence/ retains historical folder names and maps them to the eight stages in its lifecycle audit. Project skills use .agents/skills/. GitHub automation and templates are under .github/. Local verification is under scripts/. Some packaging and automation files await publication approval. |
+
+Keep these paths for this release. A directory split or packaging migration would change tested entry points and references and should be proposed separately if needed.
