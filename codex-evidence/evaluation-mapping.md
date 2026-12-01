@@ -1,19 +1,11 @@
 # Competition evaluation mapping
 
-Official criterion wording and weights are pending verification. The five rows below are provisional evidence categories for RetirementIQ. Replace their labels and confirm the mapping against the organizer’s rubric when available.
+The labels and weights below were supplied by the owner for the Build with Codex One-Month Challenge. The organizer's Google Form and exact grading text were not independently verified. This is an evidence-based self-assessment. No numerical marks are assigned to unverified work.
 
-| Slot | Provisional evidence category | What to link from a verified record | Evidence IDs |
-| --- | --- | --- | --- |
-| C1 | Problem and practical value | Requirements, target-user scenarios, and evidence that the simulator addresses a retirement planning need | |
-| C2 | Functionality and user experience | Scenario walkthroughs, accessibility checks, and passing end-to-end results for core flows | |
-| C3 | Technical implementation and quality | Architecture decisions, independently validated financial calculations, and code or security review findings | |
-| C4 | Use of Codex | Sanitized prompts, verified model and reasoning selections, changes attributable to Codex, and human review or corrections | |
-| C5 | Delivery and presentation | Setup documentation, verified deployment or smoke checks, and a reproducible demo | |
-
-A record can support multiple criteria. Link the specific supporting output or verification and retain any scope limitations.
-
-[GeeksforGeeks organizer announcement](https://www.t.me/s/geeksforgeeks_official)
-
-## Submission lifecycle
-
-Use **Understand → Plan → Build → Test → Review → Document → Ship → Automate**, using the owner's supplied submission labels. Design and ADR evidence map to Plan. Deployment records map to Ship. Link documentation work under Document. Existing evidence directories and IDs retain their historical paths. The five scoring criteria above remain provisional.
+| Criterion | Weight | Evidence and conservative assessment |
+| --- | ---: | --- |
+| Lifecycle coverage and depth | 30% | [Eight-stage audit](lifecycle-audit.md) shows all stages and explicit human gates. Ship is a verified local fallback plus public source; live deployment remains pending. |
+| Codex capability use and fit | 25% | [Test evidence](05-test/RIQ-E0018-test-stage-coverage.md), [publication and CI](06-review/RIQ-E0017-candidate-publication-ci.md), [visual documentation](06-document/RIQ-E0020-document-stage.md) and [automation](08-automate/RIQ-E0022-automation-closure.md). Credit only observed repository inspection, editing, test execution, Docker, screenshots and CI monitoring. Native skill activation, scheduled runs and GitHub PR review earn no claimed credit. |
+| Model and reasoning-effort discipline | 20% | [Prompt index](prompt-index.md) and [model log](model-usage-log.csv). Requested configurations distinguish routine work and financial review. Actual model choices and reasoning settings are unverified where the picker was not recorded. |
+| Working result and engineering craft | 15% | [Independent fixtures](../tests/fixtures/financial-calculation-reference.json), [local Docker fallback](07-ship/RIQ-E0021-portable-ship-preparation.md) and [109 passing published tests](https://github.com/Hemanth9336/RetirementIQ/actions/runs/46688549668). Hosted URL, sign-off and expanded CI remain pending. |
+| Problem worth solving and originality | 10% | [Problem analysis](../docs/problem-analysis.md) and [guest guide](../docs/user-guide.md). INR and present-versus-future money labels, transient guest inputs and reproducible one-change scenarios address the stated problem. No user-study validation or independent originality finding is claimed. |

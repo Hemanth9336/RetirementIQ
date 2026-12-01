@@ -9,3 +9,11 @@ RIQ-E0007,,Review,,,,,pending verification,06-review/RIQ-E0007-review.md
 RIQ-E0008,,Review,,,,,pending verification,06-review/RIQ-E0008-local-commit-verification.md
 RIQ-E0009,,Review,,,,,pending verification,06-review/RIQ-E0009-publication-preflight.md
 RIQ-E0010,,Review,,,,,pending verification,06-review/RIQ-E0010-sanitized-publication.md
+RIQ-E0016,,Build,,,,,pending verification,06-review/RIQ-E0016-reconciled-candidate.md
+RIQ-E0017,,Ship,,,,,pending verification,06-review/RIQ-E0017-candidate-publication-ci.md
+RIQ-E0018,,Test,,,,,pending verification,05-test/RIQ-E0018-test-stage-coverage.md
+RIQ-E0019,,Review,,,,,pending verification,06-review/RIQ-E0019-review-consolidation.md
+RIQ-E0020,,Document,,,,,pending verification,06-document/RIQ-E0020-document-stage.md
+RIQ-E0021,,Ship,,,,,pending verification,07-ship/RIQ-E0021-portable-ship-preparation.md
+RIQ-E0022,,Automate,,,,,pending verification,08-automate/RIQ-E0022-automation-closure.md
+RIQ-E0023,,Document,,,,,pending verification,08-automate/RIQ-E0023-final-submission-audit.md

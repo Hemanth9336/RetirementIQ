@@ -1,23 +1,20 @@
-# RetirementIQ Codex evidence
+# RetirementIQ Codex Evidence Pack
 
-Use this directory for dated milestones from the GeeksforGeeks × OpenAI Build with Codex solo challenge.
+RetirementIQ helps working professionals in India compare their retirement savings with an inflation-adjusted spending target. It runs a deterministic Python model, supports anonymous what-if comparisons and keeps the financial inputs transient.
 
-- [2026-11-29 · Phase 0 setup and validation](00-phase-0-setup.md)
-- [2026-11-29 · Workspace migration verification](01-workspace-migration-verification.md)
+**Verified application:** aa1f149c27a462b2687adcf0e93b0865c13e8e3b. **Published baseline:** fb5a0ef1b13b6606020f516565d1032679ed1ce1. The [published GitHub Actions run](https://github.com/Hemanth9336/RetirementIQ/actions/runs/46688549668) passed 101 backend, 2 frontend and 6 Chromium tests. The two-container fallback was verified locally. Public application hosting and independent financial sign-off remain pending.
 
-Record the lifecycle stage, task or prompt, Codex contribution, changes, checks, and blockers. Record the selected model and reasoning effort only when independently verified. Mark each as unverified otherwise. Link to relevant files or commits when available. Review entries and screenshots for credentials, account identifiers, and personal financial data before sharing.
+| Lifecycle stage | Start here |
+| --- | --- |
+| Understand | [Problem analysis](01-understand/RIQ-E0001-problem-analysis.md) and [financial methodology](01-understand/RIQ-E0002-financial-methodology.md) |
+| Plan | [Architecture review](03-design/RIQ-E0003-system-architecture.md), [guest-first closure](03-design/RIQ-E0004-guest-first-closure.md) and [decisions](decision-log.md) |
+| Build | [Guest-first implementation](04-build/RIQ-E0005-guest-first-local-build.md) and [reconciled candidate](06-review/RIQ-E0016-reconciled-candidate.md) |
+| Test | [Test-stage verification](05-test/RIQ-E0018-test-stage-coverage.md) and [published test results](../docs/test-report.md) |
+| Review | [Publication screen and technical review](06-review/RIQ-E0019-review-consolidation.md) |
+| Document | [Documentation audit and fictional screenshots](06-document/RIQ-E0020-document-stage.md) |
+| Ship | [Public source and CI](06-review/RIQ-E0017-candidate-publication-ci.md) and [local fallback verification](07-ship/RIQ-E0021-portable-ship-preparation.md) |
+| Automate | [Local automation record](08-automate/RIQ-E0022-automation-closure.md), [skills](capabilities/codex-skills.md) and [scheduling status](capabilities/scheduled-tasks.md) |
 
-## Submission lifecycle
+The [lifecycle audit](lifecycle-audit.md) ties prompt summaries, decisions and checks to actual history. See the [evaluation mapping](evaluation-mapping.md), [prompt index](prompt-index.md), [model log](model-usage-log.csv) and [submission audit](../docs/final-submission-audit.md). Historical folders remain in place. Actual model and reasoning choices are unverified wherever no independent selection record exists.
 
-Use Understand, Plan, Build, Test, Review, Document, Ship and Automate. Historical Design records map to Plan and Deploy records map to Ship. Use the explicit Document stage for documentation records and link them from the [prompt index](prompt-index.md). Retain historical evidence paths.
-
-## Capture evidence during each task
-
-1. Before sending the prompt, copy the [evidence template](evidence-template.md) into the relevant stage folder. Name the file with the next unused ID (such as `RIQ-E####`) and a short task slug. Use the pack root for initialization tasks. Enter the observed start time with timezone in ISO 8601 format, the stage, and a sanitized copy of the prompt.
-2. Check the active Codex model and reasoning effort in the picker. Record the exact labels, how they were confirmed, and why the selection suits the task. Add one row to the [model log](model-usage-log.csv) per observed configuration, including changes mid-task. Mark unavailable values pending verification. A recommended configuration cannot establish actual usage.
-3. During the task, record Codex capabilities actually used, commands actually run, files changed, relevant outputs, and errors with corrective actions. Save only sanitized excerpts or links. Keep secrets, personal information, and real financial inputs out of the pack.
-4. At closeout, record the checks you actually ran and their outcomes. Mark checks as passed, failed, skipped, blocked, or pending verification as appropriate. Record the solo developer’s material decisions and any explicit approval. Link the decision record where applicable.
-5. Add the record to the [prompt index](prompt-index.md). Link it in the [evaluation mapping](evaluation-mapping.md) where it supports a criterion. Record the full related SHA once a commit containing the work exists and you have verified it. Leave it blank or pending until then.
-6. Before sharing, check links, redact sensitive details, and confirm that claims match the recorded evidence. Keep unfinished work and open issues visible.
-
-Reference links may be private during development. Check their accessibility and redact any linked material before submission.
+This revision is pending publication. The existing [public Evidence Pack](https://github.com/Hemanth9336/RetirementIQ/tree/fb5a0ef1b13b6606020f516565d1032679ed1ce1/codex-evidence) remains accessible. To add evidence, use the [template](evidence-template.md), record observed results and source SHAs, and screen public material for sensitive values.

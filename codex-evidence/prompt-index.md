@@ -16,3 +16,9 @@ Add one row per task. Link the evidence record containing the sanitized prompt. 
 | RIQ-E0010 | Review | Sanitized publication history and local validation | [Evidence](06-review/RIQ-E0010-sanitized-publication.md) | Local candidate verified, publication blocked |
 | RIQ-E0017 | Ship and Automate | Candidate publication and hosted CI | [Evidence](06-review/RIQ-E0017-candidate-publication-ci.md) | 108 hosted tests passed |
 | RIQ-E0020 | Document | README, architecture and user documentation | [Evidence](06-document/RIQ-E0020-document-stage.md) | Locally verified documentation and synthetic screenshots |
+| RIQ-E0016 | Build | Reconcile the stateless guest application | [Evidence](06-review/RIQ-E0016-reconciled-candidate.md) | Local candidate verified |
+| RIQ-E0018 | Test | Test coverage and concurrent isolation | [Evidence](05-test/RIQ-E0018-test-stage-coverage.md) | Local coverage and hosted suite verified |
+| RIQ-E0019 | Review | Technical review consolidation | [Evidence](06-review/RIQ-E0019-review-consolidation.md) | Published technical review |
+| RIQ-E0021 | Ship | Portable Docker release preparation | [Evidence](07-ship/RIQ-E0021-portable-ship-preparation.md) | Local smoke passed |
+| RIQ-E0022 | Automate | CI, skills and maintenance preparation | [Evidence](08-automate/RIQ-E0022-automation-closure.md) | Local validation; hosted expansion pending |
+| RIQ-E0023 | Document | Final evidence and submission audit | [Evidence](08-automate/RIQ-E0023-final-submission-audit.md) | Verified locally; publication pending |

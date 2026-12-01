@@ -28,3 +28,7 @@ Privacy issues were addressed in this separate checkout. Local regressions passe
 ## Current Test-stage decision
 
 Technical Review can proceed. The historical publication notes above describe the private history preflight. The sanitized public repository and documentation successor passed hosted CI. See the [Test report](test-report.md). RELEASE BLOCKED remains in effect pending actual Render eligibility, human financial sign-off, deployment approval and hosted verification.
+
+## Automate readiness
+
+Existing public CI is green. Expanded CI and local engineering workflows are prepared and locally checked. Publication and hosted execution of the updated workflow are pending. Recurring tasks and remote deployment triggers are disabled. See the [Automate evidence](../codex-evidence/08-automate/RIQ-E0022-automation-closure.md).
