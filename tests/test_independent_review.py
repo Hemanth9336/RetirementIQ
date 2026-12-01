@@ -3,8 +3,10 @@
 import copy
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Context, Decimal, ROUND_HALF_EVEN, localcontext
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 from fastapi.testclient import TestClient
@@ -244,3 +246,28 @@ def test_comparison_annual_series_matches_independent_annuity_for_each_year(revi
             for age in range(inputs["current_age_years"] + 1, inputs["retirement_age_years"] + 1)
         ]
         assert response.json()[name]["annual_projection_inr"] == year_end
+
+
+
+def test_concurrent_guest_projections_are_independent():
+    app = create_app(Settings())
+    inputs = [
+        {**SAMPLE, "monthly_contribution_inr": "15000"},
+        {**SAMPLE, "monthly_contribution_inr": "20000"},
+    ] * 3
+
+    start = Barrier(len(inputs))
+    with TestClient(app) as client, ThreadPoolExecutor(max_workers=len(inputs)) as executor:
+        def submit(data):
+            start.wait(timeout=10)
+            return client.post(PROJECTIONS, json=data)
+
+        responses = list(executor.map(submit, inputs))
+
+    assert len({response.headers["x-request-id"] for response in responses}) == len(inputs)
+    for data, response in zip(inputs, responses, strict=True):
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-store"
+        body = response.json()
+        expected = reference(data)
+        assert {key: body[key] for key in expected} == expected

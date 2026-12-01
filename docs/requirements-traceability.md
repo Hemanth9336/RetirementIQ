@@ -41,3 +41,5 @@ Use the [case catalog](test-cases.md) for expected behavior. Replace planned evi
 See the [schema regressions](../tests/test_financial_schemas.py), [reference and independent checks](../tests/test_independent_review.py) and [local Build record](../codex-evidence/04-build/RIQ-E0012-financial-schemas.md). These checks cover the guest endpoints.
 
 FR-02, FR-03, NFR-01 and NFR-03 also cover the optional annual projection response. The [API integration tests](../tests/test_independent_review.py) verify FIN-001, repeatability, unchanged default fields, zero horizon, structured errors and no-store responses.
+
+Test-stage statuses and outstanding coverage gaps are recorded in the [Test report](test-report.md). The concurrent guest API regression passed locally and is not included in the hosted 100-test results.
