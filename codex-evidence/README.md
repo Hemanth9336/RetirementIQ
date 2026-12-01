@@ -2,7 +2,7 @@
 
 RetirementIQ helps working professionals in India compare their retirement savings with an inflation-adjusted spending target. It runs a deterministic Python model, supports anonymous what-if comparisons and keeps the financial inputs transient.
 
-**Verified application:** aa1f149c27a462b2687adcf0e93b0865c13e8e3b. **Published baseline:** fb5a0ef1b13b6606020f516565d1032679ed1ce1. The [published GitHub Actions run](https://github.com/Hemanth9336/RetirementIQ/actions/runs/46688549668) passed 101 backend, 2 frontend and 6 Chromium tests. The two-container fallback was verified locally. Public application hosting and independent financial sign-off remain pending.
+**Verified application:** aa1f149c27a462b2687adcf0e93b0865c13e8e3b. **Published baseline:** f0e510f8ab3a05db3b82fc9474b4f9e643c141c4. The [published GitHub Actions run](https://github.com/Hemanth9336/RetirementIQ/actions/runs/46692493975) passed 101 backend, 2 frontend and 6 Chromium tests. The two-container fallback was verified locally. Public application hosting and independent financial sign-off remain pending.
 
 | Lifecycle stage | Start here |
 | --- | --- |
@@ -17,4 +17,4 @@ RetirementIQ helps working professionals in India compare their retirement savin
 
 The [lifecycle audit](lifecycle-audit.md) ties prompt summaries, decisions and checks to actual history. See the [evaluation mapping](evaluation-mapping.md), [prompt index](prompt-index.md), [model log](model-usage-log.csv) and [submission audit](../docs/final-submission-audit.md). Historical folders remain in place. Actual model and reasoning choices are unverified wherever no independent selection record exists.
 
-This revision is pending publication. The existing [public Evidence Pack](https://github.com/Hemanth9336/RetirementIQ/tree/fb5a0ef1b13b6606020f516565d1032679ed1ce1/codex-evidence) remains accessible. To add evidence, use the [template](evidence-template.md), record observed results and source SHAs, and screen public material for sensitive values.
+The release candidate and final audit are published. The pinned [public Evidence Pack](https://github.com/Hemanth9336/RetirementIQ/tree/f0e510f8ab3a05db3b82fc9474b4f9e643c141c4/codex-evidence) remains accessible. To add evidence, use the [template](evidence-template.md), record observed results and source SHAs, and screen public material for sensitive values.
