@@ -1,0 +1,23 @@
+# RetirementIQ zero-cost deployment runbook
+
+**Status** RELEASE BLOCKED. Reviewed application SHA is aa1f149c27a462b2687adcf0e93b0865c13e8e3b. Workspace eligibility and independent human financial sign-off are pending. An approved documentation descendant may be used only if its diff is documentation-only. External deployment requires separate owner approval.
+
+## Workspace verification
+
+Select the intended workspace in the Render dashboard. Read the workspace plan, billing and payment-method status, outbound bandwidth, pipeline minutes and free instance hours. Confirm the GitHub integration can see Hemanth9336/RetirementIQ, both service types are offered on free plans, and the Blueprint preview includes only the expected services. Stop before applying the Blueprint during verification. Stop if a card, paid trial, paid plan or billing is required. Record actual included and remaining quotas without account identifiers.
+
+Render documents 15-minute idle spin-down, roughly one-minute cold starts, 750 monthly free instance hours per workspace and shared bandwidth and build constraints. Workspace allowances and usage require direct verification. Avoid keep-alive traffic. [Render free limits](https://render.com/docs/free)
+
+## Apply after authorization
+
+1. Confirm green CI and the application SHA, close the reviewer gate, and obtain authorization naming the workspace and the two free services. Use the repository and main branch with the verified source SHA or its reviewed documentation-only descendant.
+2. Preview render.yaml and confirm retirementiq-api is a Free Docker Web Service using the repository-root Dockerfile. Keep auto-deploy off. Render supplies PORT. Set the readiness health check to /health/ready. Use the allocated HTTPS onrender.com origin.
+3. Confirm retirementiq-web is a Free Static Site with root frontend, Node 22.23.5, build npm ci && npm run build, and publish directory dist. Keep auto-deploy off. Set VITE_API_BASE_URL to the exact API HTTPS origin with no trailing path. Rebuild the static site whenever this build-time setting changes.
+4. Set backend ALLOWED_ORIGINS to the exact allocated frontend HTTPS origin. If either hostname changed during provisioning, correct its counterpart before accepting traffic. Keep credentials disabled. Confirm there are no databases, external AI calls, custom paid domains or paid resources.
+
+## Hosted smoke and rollback
+
+- Verify HTTPS, readiness and liveness. Load the frontend at desktop and 360 px and complete the synthetic baseline and comparison from the browser.
+- Check FIN-001 corpus INR 58,949,977.83 and required target INR 76,135,765.40. Verify the annual endpoint ends at the corpus and default request shape is preserved. Test supported comparison, rejected malformed input, allowed and unapproved CORS origins, and no-store headers.
+- After an idle period verify cold-start retry and input preservation. Confirm synthetic request markers are absent from provider and application logs and durable browser storage. Verify spend remains zero and document results.
+- Record each service deploy ID, SHA and environment configuration after a known-good deployment. For a subsequent failed release, roll back the affected services to the previous compatible deploy or manually redeploy the verified SHA under the same settings. Restore prior origins if they changed and rerun smoke checks. On an initial failure with no known-good deploy, stop release and suspend or remove resources only with owner approval. No data migration is required.
