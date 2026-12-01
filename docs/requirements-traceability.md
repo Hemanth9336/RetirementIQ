@@ -1,6 +1,6 @@
 # RetirementIQ requirements traceability
 
-This matrix covers all 11 functional and six non-functional requirements, plus the five success metrics. D-01–D-07 are approval decisions rather than test requirements. Implementation references are planned [backlog tasks](backlog.md). Every evidence entry describes an artifact to collect. All case outcomes are **pending execution**.
+This matrix covers all 11 functional and six non-functional requirements, plus the five success metrics. D-01–D-07 are approval decisions rather than test requirements. Implementation references are planned [backlog tasks](backlog.md). Every evidence entry describes an artifact to collect. The table describes planned coverage. The implementation checks below report locally verified guest-schema coverage.
 
 | PRD ID | Priority | Planned implementation | Planned test IDs | Planned evidence |
 | --- | --- | --- | --- | --- |
@@ -28,3 +28,16 @@ This matrix covers all 11 functional and six non-functional requirements, plus t
 | M-05 | P0 | T01/T02 accessibility observation | A11Y-01 | Keyboard and 360 px evidence |
 
 Use the [case catalog](test-cases.md) for expected behavior. Replace planned evidence with links to sanitized artifacts as tests run. Record the candidate identifier and actual outcome. If scope changes, retain the original requirement ID, link the owner decision, and record the revised coverage or reason for inapplicability.
+
+## Verified guest schema coverage
+
+| Requirement | Implementation | Executed checks |
+| --- | --- | --- |
+| FR-01, FR-02, NFR-02 | [Pydantic guest input and comparison models](../backend/api.py), [safe errors](../backend/errors.py) | FIN-02, API-02 and SEC-02 coverage for strict types, inclusive limits, unsupported fields and malformed requests |
+| FR-03, NFR-01, M-04 | [Projection response model](../backend/api.py), [Decimal engine](../backend/finance.py) | FIN-01 and API-01 fixture checks plus response-format regressions |
+| FR-04 | [Comparison input and output models](../backend/api.py) | CMP-01 coverage for invalid changes, no-op changes and independent valid variants |
+| NFR-03 | [Guest routes](../backend/api.py), [request guard](../backend/middleware.py) | API-02 and SEC-03 coverage for safe error responses and request-log redaction |
+
+See the [schema regressions](../tests/test_financial_schemas.py), [reference and independent checks](../tests/test_independent_review.py) and [local Build record](../codex-evidence/04-build/RIQ-E0012-financial-schemas.md). These checks cover the guest endpoints.
+
+FR-02, FR-03, NFR-01 and NFR-03 also cover the optional annual projection response. The [API integration tests](../tests/test_independent_review.py) verify FIN-001, repeatability, unchanged default fields, zero horizon, structured errors and no-store responses.

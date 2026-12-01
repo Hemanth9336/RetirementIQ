@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from backend import main
+from backend.config import Settings
+from backend.main import create_app
 from backend.finance import Inputs, project
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,10 +78,8 @@ def test_closed_form_oracle(data):
 
 
 @pytest.fixture
-def review_client(monkeypatch):
-    from collections import deque
-    monkeypatch.setattr(main, "recent_requests", deque())
-    return TestClient(main.app)
+def review_client():
+    return TestClient(create_app(Settings()))
 
 
 def assert_contract(schema, value):
@@ -155,8 +154,8 @@ def test_review_projection_response_contract(review_client):
         assert_contract(CONTRACT["components"]["schemas"]["Projection"], response.json())
 
 
-def test_request_admission_limit(review_client, monkeypatch):
-    monkeypatch.setattr(main, "REQUESTS_PER_MINUTE", 2)
+def test_request_admission_limit():
+    review_client = TestClient(create_app(Settings(requests_per_minute=2)))
     for _ in range(2):
         response = review_client.post(PROJECTIONS, json=SAMPLE)
         assert response.status_code == 200
@@ -164,3 +163,84 @@ def test_request_admission_limit(review_client, monkeypatch):
     assert denied.status_code == 429
     assert 1 <= int(denied.headers["retry-after"]) <= 61
     assert denied.json()["error"]["code"] == "RATE_LIMITED"
+
+
+def test_opt_in_annual_projection_is_repeatable_and_preserves_default(review_client):
+    baseline = review_client.post(PROJECTIONS, json=SAMPLE)
+    first = review_client.post(PROJECTIONS, params={"detail": "annual"}, json=SAMPLE)
+    second = review_client.post(PROJECTIONS, params={"detail": "annual"}, json=SAMPLE)
+    assert baseline.status_code == first.status_code == second.status_code == 200
+    expanded = first.json()
+    assert expanded == second.json()
+    assert first.headers["x-request-id"] != second.headers["x-request-id"]
+    assert first.headers["cache-control"] == "no-store"
+    assert_contract(CONTRACT["components"]["schemas"]["ProjectionDetails"], expanded)
+    assert {key: expanded[key] for key in baseline.json()} == baseline.json()
+    series = expanded["annual_projection_inr"]
+    assert len(series) == 34
+    assert series[-1] == "58949977.83"
+    assert expanded["annual_projection_basis"] == "nominal_at_each_year_end"
+
+
+def test_annual_projection_zero_horizon_and_safe_query_error(review_client):
+    inputs = {**SAMPLE, "retirement_age_years": SAMPLE["current_age_years"]}
+    zero = review_client.post(PROJECTIONS, params={"detail": "annual"}, json=inputs)
+    assert zero.status_code == 200
+    assert zero.json()["annual_projection_inr"] == []
+    bad = review_client.post(PROJECTIONS, params={"detail": "private-marker"}, json=inputs)
+    assert bad.status_code == 422
+    assert bad.json()["error"]["fields"][0]["path"] == "/detail"
+    assert "private-marker" not in bad.text
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("retirement_age_years", 26),
+    ("retirement_age_years", 100),
+    ("monthly_contribution_inr", "0"),
+    ("monthly_contribution_inr", "100000000"),
+    ("annual_inflation", "-0.10"),
+])
+def test_opt_in_comparison_preserves_independent_results(review_client, field, value):
+    payload = {"baseline": SAMPLE, "change": {"field": field, "value": value}}
+    default = review_client.post(COMPARISONS, json=payload)
+    annual = review_client.post(COMPARISONS, params={"detail": "annual"}, json=payload)
+    repeated = review_client.post(COMPARISONS, params={"detail": "annual"}, json=payload)
+    assert default.status_code == annual.status_code == repeated.status_code == 200
+    body = annual.json()
+    assert body == repeated.json()
+    assert annual.headers["cache-control"] == "no-store"
+    assert_contract(CONTRACT["components"]["schemas"]["AnnualComparison"], body)
+    for key in ("baseline", "variant"):
+        result = body[key]
+        original = default.json()[key]
+        assert {field: result[field] for field in original} == original
+        series = result["annual_projection_inr"]
+        assert len(series) == result["years_to_retirement"]
+        if series:
+            assert series[-1] == result["projected_corpus_inr"]
+    assert "delta" not in body
+
+
+def test_comparison_rejects_unsupported_dimension_and_batch(review_client):
+    change = {"field": "annual_return", "value": "0.15"}
+    for payload in (
+        {"baseline": SAMPLE, "change": change},
+        {"baseline": SAMPLE, "change": [change, change]},
+    ):
+        response = review_client.post(COMPARISONS, params={"detail": "annual"}, json=payload)
+        assert response.status_code == 422
+        assert response.json()["error"]["code"] == "VALIDATION_FAILED"
+    response = review_client.post(COMPARISONS, json={"padding": "x" * 9000})
+    assert response.status_code == 413
+
+
+def test_comparison_annual_series_matches_independent_annuity_for_each_year(review_client):
+    payload = {"baseline": SAMPLE, "change": {"field": "monthly_contribution_inr", "value": "20000"}}
+    response = review_client.post(COMPARISONS, params={"detail": "annual"}, json=payload)
+    assert response.status_code == 200
+    for name, inputs in (("baseline", SAMPLE), ("variant", {**SAMPLE, "monthly_contribution_inr": "20000"})):
+        year_end = [
+            reference({**inputs, "retirement_age_years": age})["projected_corpus_inr"]
+            for age in range(inputs["current_age_years"] + 1, inputs["retirement_age_years"] + 1)
+        ]
+        assert response.json()[name]["annual_projection_inr"] == year_end

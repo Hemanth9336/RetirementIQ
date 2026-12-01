@@ -916,6 +916,7 @@
     "/api/v1/projections": {
       "post": {
         "operationId": "calculateProjection",
+        "parameters": [{"name":"detail","in":"query","required":false,"schema":{"type":"string","enum":["annual"]},"description":"Include annual balances and methodology notes."}],
         "security": [],
         "requestBody": {
           "required": true,
@@ -933,7 +934,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Projection"
+                  "oneOf": [{"$ref":"#/components/schemas/Projection"},{"$ref":"#/components/schemas/ProjectionDetails"}]
                 }
               }
             }
@@ -1015,6 +1016,7 @@
     "/api/v1/scenario-comparisons": {
       "post": {
         "operationId": "compareScenarios",
+        "parameters": [{"name":"detail","in":"query","required":false,"schema":{"type":"string","enum":["annual"]},"description":"Include year-end balances for both runs."}],
         "security": [],
         "requestBody": {
           "required": true,
@@ -1032,7 +1034,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Comparison"
+                  "oneOf": [{"$ref":"#/components/schemas/Comparison"},{"$ref":"#/components/schemas/AnnualComparison"}]
                 }
               }
             }
@@ -2053,7 +2055,7 @@
           "annual_return",
           "annual_inflation"
         ],
-        "description": "Retirement age must be at least current age. Server enforces exact decimal ranges and rejects invalid or nonfinite input.",
+        "description": "Retirement age must be at least current age. Guest Pydantic validation enforces exact decimal ranges, string types and precision. Life expectancy, monthly income and post-retirement assumptions are deferred.",
         "examples": [
           {
             "current_age_years": 26,
@@ -2066,7 +2068,139 @@
           }
         ]
       },
-      "Projection": {
+      "ProjectionDetails": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calculation_version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "money_basis": {
+          "type": "string",
+          "enum": [
+            "nominal_at_retirement"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "INR"
+          ]
+        },
+        "retirement_age_years": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 100
+        },
+        "years_to_retirement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 82
+        },
+        "months_to_retirement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 984
+        },
+        "monthly_effective_return": {
+          "type": "string",
+          "pattern": "^-?0\\.[0-9]{12}$"
+        },
+        "projected_corpus_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "monthly_expenses_at_retirement_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "annual_expenses_at_retirement_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "required_corpus_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "funding_ratio_percent": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null only for an unrounded zero target. Positive targets rounded to 0.00 retain a ratio."
+        },
+        "shortfall_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "net_funding_position_inr": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "funding_status": {
+          "type": "string",
+          "enum": [
+            "shortfall",
+            "surplus",
+            "balanced_to_paise",
+            "zero_target"
+          ]
+        },
+        "annual_projection_inr": {
+          "type": "array",
+          "maxItems": 82,
+          "items": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+          },
+          "description": "Nominal INR corpus at each completed accumulation year, starting at year one."
+        },
+        "annual_projection_basis": {
+          "type": "string",
+          "const": "nominal_at_each_year_end"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "calculation_version",
+        "money_basis",
+        "currency",
+        "retirement_age_years",
+        "years_to_retirement",
+        "months_to_retirement",
+        "monthly_effective_return",
+        "projected_corpus_inr",
+        "monthly_expenses_at_retirement_inr",
+        "annual_expenses_at_retirement_inr",
+        "required_corpus_inr",
+        "funding_ratio_percent",
+        "shortfall_inr",
+        "net_funding_position_inr",
+        "funding_status",
+        "annual_projection_inr",
+        "annual_projection_basis",
+        "assumptions",
+        "limitations"
+      ]
+    },
+    "Projection": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
@@ -2447,7 +2581,154 @@
           "change"
         ]
       },
-      "Comparison": {
+      "AnnualProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calculation_version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "money_basis": {
+          "type": "string",
+          "enum": [
+            "nominal_at_retirement"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "INR"
+          ]
+        },
+        "retirement_age_years": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 100
+        },
+        "years_to_retirement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 82
+        },
+        "months_to_retirement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 984
+        },
+        "monthly_effective_return": {
+          "type": "string",
+          "pattern": "^-?0\\.[0-9]{12}$"
+        },
+        "projected_corpus_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "monthly_expenses_at_retirement_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "annual_expenses_at_retirement_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "required_corpus_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "funding_ratio_percent": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null only for an unrounded zero target. Positive targets rounded to 0.00 retain a ratio."
+        },
+        "shortfall_inr": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "net_funding_position_inr": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "funding_status": {
+          "type": "string",
+          "enum": [
+            "shortfall",
+            "surplus",
+            "balanced_to_paise",
+            "zero_target"
+          ]
+        },
+        "annual_projection_inr": {
+          "type": "array",
+          "maxItems": 82,
+          "items": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+          },
+          "description": "Nominal INR corpus at each completed accumulation year, starting at year one."
+        },
+        "annual_projection_basis": {
+          "type": "string",
+          "const": "nominal_at_each_year_end"
+        }
+      },
+      "required": [
+        "calculation_version",
+        "money_basis",
+        "currency",
+        "retirement_age_years",
+        "years_to_retirement",
+        "months_to_retirement",
+        "monthly_effective_return",
+        "projected_corpus_inr",
+        "monthly_expenses_at_retirement_inr",
+        "annual_expenses_at_retirement_inr",
+        "required_corpus_inr",
+        "funding_ratio_percent",
+        "shortfall_inr",
+        "net_funding_position_inr",
+        "funding_status",
+        "annual_projection_inr",
+        "annual_projection_basis"
+      ]
+    },
+    "AnnualComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/components/schemas/AnnualProjection"
+        },
+        "variant": {
+          "$ref": "#/components/schemas/AnnualProjection"
+        },
+        "changed_field": {
+          "type": "string",
+          "enum": [
+            "retirement_age_years",
+            "monthly_contribution_inr",
+            "annual_inflation"
+          ]
+        },
+        "same_retirement_horizon": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "baseline",
+        "variant",
+        "changed_field",
+        "same_retirement_horizon"
+      ]
+    },
+    "Comparison": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
