@@ -13,3 +13,7 @@ Official criterion wording and weights are pending verification. The five rows b
 A record can support multiple criteria. Link the specific supporting output or verification and retain any scope limitations.
 
 [GeeksforGeeks organizer announcement](https://www.t.me/s/geeksforgeeks_official)
+
+## Submission lifecycle
+
+Use **Understand → Plan → Build → Test → Review → Document → Ship → Automate**, using the owner's supplied submission labels. Design and ADR evidence map to Plan. Deployment records map to Ship. Link documentation work under Document. Existing evidence directories and IDs retain their historical paths. The five scoring criteria above remain provisional.

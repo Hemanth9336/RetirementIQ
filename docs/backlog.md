@@ -14,10 +14,10 @@ Guest-first P0 is approved. B05–B07 and their 15 estimated hours move to defer
 | ID | Milestone | Priority | Hours | Dependencies | Engineering task | Acceptance criteria |
 | --- | --- | --- | ---: | --- | --- | --- |
 | U01 | M1 | P0 | 4 | - | Confirm research and source baseline | Record owner decision on blueprint or supplied baseline. |
-| U02 | M1 | P0 | 4 | U01 | Resolve financial and account decisions | Record D-02–D-06 approvals or blockers before affected work. |
+| U02 | M1 | P0 | 4 | U01 | Resolve guest financial and scope decisions | Record approved guest methodology and scope. Track hosting, performance and private decisions at their respective gates. |
 | P01 | M2 | P0 | 4 | U01 | Confirm scope and capacity | Approve P0 and scope-cut triggers. |
 | D01 | M2 | P0 | 4 | U02,P01 | Design projection contract and UX | Approve units, errors, versioning, timing and comparison basis. |
-| D02 | M2 | P0 | 4 | U02,P01 | Design persistence, identity and Render topology | Confirm account flow, ownership, retention, migrations and hosting access. |
+| D02 | M2 | P0 | 4 | U02,P01 | Close guest-first architecture and local gates | Approve the transient API, no-card hosting target and local prerequisites. Account eligibility stays in Ship. |
 | B01 | M3 | P0 | 6 | D01,D02 | Bootstrap local stack | Python 3.12, Node 22 and Docker run from documented guest-only commands. |
 | A01 | M3 | P0 | 4 | B01 | Configure CI | Run configured checks and verify GitHub workflow after push approval. |
 | B02 | M3 | P0 | 8 | B01,D01 | Implement deterministic engine and unit tests | Approved independent fixtures and repeatability checks pass. |
@@ -26,14 +26,14 @@ Guest-first P0 is approved. B05–B07 and their 15 estimated hours move to defer
 | B05 | Deferred | P1 | 6 | B01,D02 | Register and authenticate | Approved registration and session flows work. Invalid and revoked sessions cannot read private data. |
 | B06 | Deferred | P1 | 5 | B04,B05 | Save and reopen private scenarios | Owner can save and reopen versioned snapshots after profile edits. Another user cannot access them. |
 | B07 | Deferred | P1 | 4 | B06 | Delete private data | Cancellation preserves data. Confirmation removes active records and invalidates account sessions as applicable. |
-| T01 | M5 | P0 | 6 | A01,B04 | Run integration and browser tests | Approved P0 flows pass including applicable ownership, deletion, keyboard and mobile checks. |
+| T01 | M5 | P0 | 6 | A01,B04 | Run integration and browser tests | Approved P0 flows pass including transient data, safe rejection, keyboard and mobile checks. |
 | T02 | M5 | P0 | 4 | B04 | Run usability sessions | Attempt five fictional-data sessions. Record M-01–M-03 and M-05 checks and any missing sessions. |
-| R01 | M5 | P0 | 6 | T01,T02 | Review calculation and security | Record findings on precision, privacy, authorization, migrations and release blockers. |
-| X01 | M6 | P0 | 6 | R01,A01 | Rehearse Render deployment | With approval, stage the candidate and validate migrations, synthetic smoke, telemetry, approved latency and rollback. |
+| R01 | M5 | P0 | 6 | T01,T02 | Review calculation and security | Record findings on precision, guest privacy, unmounted private endpoints and release blockers. |
+| X01 | M6 | P0 | 6 | R01,A01 | Rehearse Render deployment | With approval, verify workspace no-card eligibility and stage the candidate. Check synthetic smoke, sanitized logs, latency and rollback. |
 | BUF1 | M6 | P0 | 6 | R01 | Reserve for unexpected defects | Close and retest blockers or record blockers explicitly. |
 | X02 | M7 | P0 | 4 | X01,BUF1 | Release and verify | Release after production approval and verify P0 smoke checks. Preserve staged candidate if blocked. |
 | A02 | M7 | P0 | 4 | X01 | Verify automation and runbook | Document authorized CI, release and recovery. Verify an authorized run or record local-only checks. |
-| BUF2 | M7 | P0 | 4 | X02 | Reserve for deployment recovery | Recover and retest failed deploy, migration or smoke steps or record the remaining blocker. |
+| BUF2 | M7 | P0 | 4 | X02 | Reserve for deployment recovery | Recover and retest failed deployment or smoke steps or record the remaining blocker. |
 | S01 | M8 | P0 | 10 | T02,R01 | Prepare submission package | Prepare synthetic demo, README, traceability and sanitized evidence. Confirm official deliverables and rubric where available. |
 | S02 | M8 | P0 | 6 | S01,X02,A02,BUF2 | Audit and hand off | Verify artifact, links, scope, status and pending issues. Submit only with owner authorization. |
 | O01 | Optional | P1 | 6 | M7,D-07 approval | Readiness dashboard | Summarize verified gap and assumptions with an empty state. |

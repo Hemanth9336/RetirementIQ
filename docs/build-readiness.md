@@ -57,3 +57,7 @@ The [history audit](../codex-evidence/06-review/RIQ-E0009-publication-preflight.
 ## Publication copy
 
 The separate publication checkout passed 54 local regressions, TypeScript, the Vite build and Docker smoke. The original history remains private. The [public organizer page](https://www.geeksforgeeks.org/build-with-codex) does not settle whether sanitized Git history is accepted. Hosted verification has not started.
+
+## Reconciled release candidate
+
+The owner approved guest-first P0, the optional annual API responses and the INR 0 architecture. The publication checkout is the active local release source. The original development history remains private. Local readiness is independent of hosting accounts. External release still requires candidate GitHub CI, Render workspace verification without billing or a card, independent human financial review and explicit deployment approval. See the [financial reviewer packet](reviews/independent-financial-review-packet.md).

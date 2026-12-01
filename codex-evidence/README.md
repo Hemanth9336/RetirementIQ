@@ -1,4 +1,4 @@
-﻿# RetirementIQ Codex evidence
+# RetirementIQ Codex evidence
 
 Use this directory for dated milestones from the GeeksforGeeks × OpenAI Build with Codex solo challenge.
 
@@ -6,6 +6,10 @@ Use this directory for dated milestones from the GeeksforGeeks × OpenAI Build w
 - [2026-11-29 · Workspace migration verification](01-workspace-migration-verification.md)
 
 Record the lifecycle stage, task or prompt, Codex contribution, changes, checks, and blockers. Record the selected model and reasoning effort only when independently verified. Mark each as unverified otherwise. Link to relevant files or commits when available. Review entries and screenshots for credentials, account identifiers, and personal financial data before sharing.
+
+## Submission lifecycle
+
+Use Understand, Plan, Build, Test, Review, Document, Ship and Automate. Historical Design records map to Plan and Deploy records map to Ship. Use the explicit Document stage for documentation records and link them from the [prompt index](prompt-index.md). Retain historical evidence paths.
 
 ## Capture evidence during each task
 

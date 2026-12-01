@@ -4,7 +4,7 @@
 
 ## P0 deployment decision
 
-The approved [zero-cost Render strategy](deployment-strategy.md) supersedes the earlier same-origin Azure deployment proposal. The React static site calls the free backend using an exact CORS allowlist. Treat the topology below as historical for deferred capabilities.
+The approved [zero-cost Render strategy](deployment-strategy.md) supersedes the earlier same-origin Azure deployment proposal. The React static site calls the free backend using an exact CORS allowlist. The guest topology below is the active P0 design. Account and persistence module descriptions document deferred scope.
 
 ## Architectural overview
 
@@ -82,15 +82,15 @@ sequenceDiagram
 ## Errors, security and configuration
 
 - Return a versioned error shape with stable machine code, safe message, optional field errors, and request ID. Map invalid input to 422, missing or expired authentication to 401, and missing or inaccessible private object to a consistent 404 where enumeration is a concern. Use 409 for defined state conflicts and 429 for rate limiting. Return generic 5xx responses and keep redacted diagnostic context server-side. Preserve form input on a recoverable failure.
-- Use TLS and same-origin routing. If using cookie sessions, require secure and HTTP-only attributes and CSRF protection for state changes. Resolve ownership server-side. Set private responses to avoid shared caching. Render untrusted text safely, including AI output. Rate-limit public requests and bound inputs, database timeouts and inference cost. Validate private access with two synthetic accounts and a guest.
+- Use HTTPS with an exact hosted frontend origin allowlist and credentials disabled for the guest API. The local Vite proxy is same-origin. In deferred private scope, if using cookie sessions, require secure and HTTP-only attributes and CSRF protection for state changes. Resolve ownership server-side. Set private responses to avoid shared caching. Render untrusted text safely, including AI output. Rate-limit public requests and bound inputs, database timeouts and inference cost. Validate private access with two synthetic accounts and a guest.
 - Read typed environment configuration through a composition root. Validate required database and identity settings when their features are enabled. Keep local placeholders in `.env.example` and inject approved secrets at runtime. Keep auth and AI settings out of static browser bundles. Feature flags default optional capabilities off. If AI is offline, keep projection, comparison and approved private flows operational.
 - Keep logs, prompts, telemetry, demos and evidence free of credentials and personal financial information. Use an approved allowlist for AI context and block arbitrary sensitive text from provider payloads. Render authoritative amounts from structured results and use curated explanation when output cannot be validated.
 
-## Historical deployment proposal
+## P0 delivery and operations
 
-Build immutable Docker images in GitHub Actions. Run required unit, integration and browser checks before staging. Publish the approved image to a registry and deploy to Render Free Web Service and Static Site with HTTPS ingress. Prefer managed Azure PostgreSQL over a database in the app container. Confirm private networking and DNS in staging. Use a distinct application role and a separate migration identity. Run migrations as an approved release step, with backward-compatible changes and a recovery plan. Deploy revisions from known image digests and smoke-test before shifting traffic. Keep the prior compatible revision available for rollback.
+Use Docker locally and build the approved source for the Render Free Web Service. Render Static Site serves the React production bundle. Keep provider HTTPS, exact CORS and manual release control. Standard GitHub Actions runners verify the candidate within free allowances. The guest API runs without a database, identity service, migrations or outbound provider calls.
 
-Configure startup, liveness and readiness separately. Liveness checks the process without checking dependency availability. Readiness checks dependencies required by the enabled release scope. AI availability does not affect readiness. Send allowlisted diagnostic metadata to Application Insights. Verify health routing, telemetry redaction, budget alerts and rollback before production approval. [Render Free Web Service and Static Site health probes](https://learn.microsoft.com/azure/container-apps/health-probes) and [Container Apps secrets](https://learn.microsoft.com/azure/container-apps/manage-secrets).
+Use `/health/live` and `/health/ready` and sanitized application logs. Verify hosted health, cold-start recovery, privacy and rollback with synthetic inputs before release. Azure and Application Insights are outside P0. See the [deployment strategy](deployment-strategy.md) for external gates.
 
 ## Requirements review
 

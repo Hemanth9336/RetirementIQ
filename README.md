@@ -51,3 +51,7 @@ The [zero-cost deployment strategy](docs/deployment-strategy.md) describes Rende
 ## License
 
 Original RetirementIQ code is available under the [MIT License](LICENSE). Dependencies retain their [upstream terms](docs/reviews/publication-license-review.md).
+
+## Guest-first P0 release scope
+
+The local tools and zero-cost hosting decisions are recorded in the [Build readiness report](docs/build-readiness.md) and [deployment strategy](docs/deployment-strategy.md). The API supports an optional annual projection and annual comparison mode. The current frontend uses the existing default responses. Authentication, persistent scenarios, post-retirement drawdown and estimated retirement income remain deferred.
