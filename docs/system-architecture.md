@@ -1,5 +1,7 @@
 # RetirementIQ system architecture
 
+See the [implemented guest technical reference](technical-reference.md) for active runtime diagrams and configuration. Private module designs below are deferred.
+
 **Status:** Guest-first P0 approved. The local and deployed guest app needs no PostgreSQL, identity provider or OpenAI integration. The full topology illustrates deferred capabilities. Based on the [PRD](PRD.md), [financial specification](financial-calculation-specification.md), [threat model](threat-model.md), and [requirements traceability](requirements-traceability.md). The separate Project Blueprint remains unavailable. The calculation baseline supplied in the task history is reflected in the financial specification.
 
 ## P0 deployment decision

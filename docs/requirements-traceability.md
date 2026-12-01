@@ -38,7 +38,7 @@ Use the [case catalog](test-cases.md) for expected behavior. Replace planned evi
 | FR-04 | [Comparison input and output models](../backend/api.py) | CMP-01 coverage for invalid changes, no-op changes and independent valid variants |
 | NFR-03 | [Guest routes](../backend/api.py), [request guard](../backend/middleware.py) | API-02 and SEC-03 coverage for safe error responses and request-log redaction |
 
-See the [schema regressions](../tests/test_financial_schemas.py), [reference and independent checks](../tests/test_independent_review.py) and [local Build record](../codex-evidence/04-build/RIQ-E0012-financial-schemas.md). These checks cover the guest endpoints.
+See the [schema regressions](../tests/test_financial_schemas.py), [reference and independent checks](../tests/test_independent_review.py) and [reconciled candidate evidence](../codex-evidence/06-review/RIQ-E0016-reconciled-candidate.md). These checks cover the guest endpoints.
 
 FR-02, FR-03, NFR-01 and NFR-03 also cover the optional annual projection response. The [API integration tests](../tests/test_independent_review.py) verify FIN-001, repeatability, unchanged default fields, zero horizon, structured errors and no-store responses.
 

@@ -1,36 +1,30 @@
 # RetirementIQ
 
-RetirementIQ is a retirement planning and financial simulation project for the GeeksforGeeks × OpenAI Build with Codex solo challenge.
+RetirementIQ is a guest-first retirement planner for working professionals in India. It estimates whether today's savings and planned contributions could cover future expenses, then compares the baseline with one change in retirement age, contribution or inflation.
 
-## Planned stack
+## What you can do
 
-| Area | Technologies |
-| --- | --- |
-| Frontend | React, TypeScript, Tailwind CSS, Recharts |
-| Backend | Python 3.12, FastAPI, Pydantic |
-| Database | PostgreSQL, SQLAlchemy |
-| Testing | Pytest, Vitest, Playwright |
-| Optional AI assistant | OpenAI API |
-| Infrastructure | Docker, GitHub Actions, Render Static Site and Free Web Service |
-| Monitoring | Sanitized hosting logs and health checks |
+- Calculate an illustrative retirement corpus, future expenses, funding ratio and shortfall in INR.
+- Compare one scenario at a time without an account. Inputs and results stay in temporary browser state.
+- Request annual nominal wealth projections through the API. The current frontend displays the baseline and comparison metrics.
 
-## Project layout
+See the [user guide](docs/user-guide.md) and [financial methodology guide](docs/financial-methodology-guide.md).
 
-| Directory | Purpose |
-| --- | --- |
-| `frontend/` | Web application |
-| `backend/` | API and simulation engine |
-| `tests/` | Cross-component and end-to-end testing |
-| `docs/` | Requirements, financial methodology, and design decisions |
-| `infra/` | Container and cloud configuration |
-| `codex-evidence/` | Sanitized challenge evidence |
-| `.github/workflows/` | Continuous integration and deployment workflows |
+## Screenshots
 
-Guest-first P0 provides a deterministic calculator and one-change comparison. The optional account, database and AI capabilities are deferred.
+Local screenshots using fictional data. Hosted screenshots are pending.
 
-## Local development
+![Guest retirement projection using the fictional FIN-001 profile](docs/screenshots/guest-projection.png)
 
-From the repository root, use Python 3.12 and Node.js 22. Start the API, then run the frontend in a second terminal. No environment file is required for local use.
+[View the fictional retirement-age comparison](docs/screenshots/guest-comparison.png).
+
+## Architecture
+
+React, strict TypeScript, Tailwind CSS and Recharts make up the Vite frontend. FastAPI and Pydantic validate inputs before calling an independent Python Decimal engine. The frontend lives in frontend/, the API in backend/, tests and fixtures in tests/ and frontend/, and delivery configuration in render.yaml, Dockerfile and .github/workflows/. See the [technical reference](docs/technical-reference.md) for diagrams and contracts.
+
+## Run locally on Windows
+
+Use Python 3.12, Node.js 22 with npm, and Git. Docker is optional for the container setup. In the repository root:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -38,20 +32,39 @@ py -3.12 -m venv .venv
 & .venv/Scripts/python.exe -m uvicorn backend.main:app --no-access-log
 ```
 
+In a second terminal:
+
 ```powershell
 cd frontend
 npm ci
 npm run dev
 ```
 
-Open the Vite URL printed in your terminal. Run Python tests with `& .venv/Scripts/python.exe -m pytest` at the root, and `npm test` and `npm run build` in frontend. With the API running and the frontend production build completed, install Chromium using `npx playwright install chromium` and run `npm run test:e2e` in frontend. For the container API use `docker compose up --build`.
+Open the URL printed by Vite. The local Vite proxy forwards requests to the API at localhost:8000. API documentation is at /docs on the backend. No environment file is required. The [configuration reference](docs/technical-reference.md#configuration) explains API origins and optional settings.
 
-The [zero-cost deployment strategy](docs/deployment-strategy.md) describes Render configuration and the external approval gate.
+To run the verified Docker API instead of the native API:
 
-## License
+```powershell
+docker build -t retirementiq:local .
+docker run --rm -e PORT=8000 -p 127.0.0.1:8000:8000 retirementiq:local
+```
 
-Original RetirementIQ code is available under the [MIT License](LICENSE). Dependencies retain their [upstream terms](docs/reviews/publication-license-review.md).
+## Run tests
 
-## Guest-first P0 release scope
+From the repository root run `& .venv/Scripts/python.exe -m pytest`. In frontend/ run `npm test` and `npm run build`. With the API running and the frontend built, run `npx playwright install chromium` and `npm run test:e2e` in frontend/. The [verified workflow](https://github.com/Hemanth9336/RetirementIQ/actions/runs/46686028272) passed 101 Pytest, 2 Vitest and 6 Chromium tests. Docker smoke was verified locally.
 
-The local tools and zero-cost hosting decisions are recorded in the [Build readiness report](docs/build-readiness.md) and [deployment strategy](docs/deployment-strategy.md). The API supports an optional annual projection and annual comparison mode. The current frontend uses the existing default responses. Authentication, persistent scenarios, post-retirement drawdown and estimated retirement income remain deferred.
+## Method and privacy
+
+The deterministic model compounds eligible savings and new month-end contributions, adjusts expenses for inflation, and uses 25 times annual retirement expenses as a simplified target. Returns and inflation are fixed assumptions. Estimates are educational and the app does not execute investments. Taxes, fees, pensions, market volatility and post-retirement drawdown are outside the model.
+
+The API sends no-store headers and uses payload-free request logs. Guest financial information is not persisted by the application. Hosted infrastructure logging and retention remain deployment checks.
+
+## Hosting and scope
+
+**Live application pending.** The planned ₹0 deployment uses Render Static Site and a Free Docker Web Service with provider HTTPS subdomains and exact-origin CORS. Free limits include idle spin-down and workspace quotas. Actual no-card eligibility and financial sign-off remain pending. See the [deployment runbook](docs/release-deployment-runbook.md).
+
+Accounts, private profiles, persistent scenarios, PostgreSQL, Azure deployment, AI, PDFs and retirement-income estimates are deferred. Annual charts, isolated component coverage and dedicated lint tooling remain future work.
+
+## Evidence and license
+
+[Codex Evidence Pack](codex-evidence/README.md) · [MIT License](LICENSE) · [Third-party terms](docs/reviews/publication-license-review.md)

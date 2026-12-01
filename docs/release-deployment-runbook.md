@@ -21,3 +21,18 @@ Render documents 15-minute idle spin-down, roughly one-minute cold starts, 750 m
 - Check FIN-001 corpus INR 58,949,977.83 and required target INR 76,135,765.40. Verify the annual endpoint ends at the corpus and default request shape is preserved. Test supported comparison, rejected malformed input, allowed and unapproved CORS origins, and no-store headers.
 - After an idle period verify cold-start retry and input preservation. Confirm synthetic request markers are absent from provider and application logs and durable browser storage. Verify spend remains zero and document results.
 - Record each service deploy ID, SHA and environment configuration after a known-good deployment. For a subsequent failed release, roll back the affected services to the previous compatible deploy or manually redeploy the verified SHA under the same settings. Restore prior origins if they changed and rerun smoke checks. On an initial failure with no known-good deploy, stop release and suspend or remove resources only with owner approval. No data migration is required.
+
+## Hosted verification record
+
+Record run time, tested application SHA, both HTTPS origins and deployment IDs. All hosted observations are pending.
+
+| Area | Pass evidence |
+| --- | --- |
+| HTTPS and contract | Frontend loads via HTTPS; API liveness and readiness pass; browser uses the deployed API origin. Compare default and annual JSON with the versioned contract, and verify FIN-001 and one retirement-age change. |
+| Safe errors and isolation | Confirm malformed input and disallowed CORS origin fail safely. Send a small simultaneous batch of two distinct synthetic profiles and compare each result to its reference. Check distinct request IDs and no-store on successful and error responses. |
+| Privacy | Use synthetic inputs only. Confirm browser local and session storage, IndexedDB, cache storage and cookies contain no submitted values after calculation and reload. Review provider and app logs for synthetic markers. Record limits on access to infrastructure logs. |
+| Cold and warm behavior | After normal idle, verify the recovery message, intact inputs and successful manual retry. Time a small set of warm requests separately. Record sample count, median and observed tail, with timestamps and method. Record unavailable memory metrics as unverified. |
+| Frontend | Verify keyboard use, desktop and mobile widths and visible metric text alongside charts. Note chart timing if measurable. Capture only fictional values. |
+| Rollback | Record the first known-good deploy and configuration for each service. Verify rollback options before release. After rollback, rerun the same HTTPS, FIN-001, comparison, CORS and privacy checks. On first-deploy failure, stop release if no known-good revision exists. |
+
+Keep local benchmark values separate from hosted observations. Do not generate keep-alive traffic. Record any unobservable metric as unverified.

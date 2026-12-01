@@ -20,3 +20,9 @@ RetirementIQ is a guest-first retirement planning and what-if simulator for INR-
 - Capture landing, inputs, verified results, comparison and mobile screenshots using synthetic inputs. Record a short demo and validate all links in a signed-out session.
 - Map evidence to Understand → Plan → Build → Test → Review → Document → Ship → Automate. Record actual Codex model and reasoning only where verified.
 - Obtain owner approval of the final submission. Keep public evidence sanitized.
+
+## Final recording cues
+
+Open with the problem of comparing today's savings with future expenses. Show FIN-001, narrate the 77.43% funding ratio as a comparison to the heuristic target, and change retirement age to demonstrate the separate valuation dates. Close with the verified source, CI and the educational-use limitation.
+
+For hosted screenshots, capture the HTTPS landing and fictional form, FIN-001 results, one-change comparison and mobile view after hosted smoke passes. Keep the existing README images labeled as local. Challenge eligibility and submitted status remain unverified.
