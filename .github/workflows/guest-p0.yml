@@ -11,15 +11,23 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: python -m pip install -r backend/requirements-dev.txt
+      - name: Lint Python correctness rules
+        run: |
+          python -m pip install ruff==0.11.13
+          python -m ruff check --select E9,F63,F7,F82 backend tests
       - run: python -m pytest
       - run: npm ci
         working-directory: frontend
@@ -38,3 +46,30 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8000/health/ready
           npm --prefix frontend run test:e2e
+  package-and-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Audit Python runtime dependencies
+        run: |
+          python -m pip install pip-audit==2.10.1
+          python -m pip_audit -r backend/requirements.txt
+      - name: Audit frontend lockfile
+        run: npm --prefix frontend audit --audit-level=high
+      - name: Build and smoke-test the portable package
+        run: |
+          docker compose config --quiet
+          trap 'docker compose down' EXIT
+          docker compose up --build --wait --wait-timeout 120
+          python scripts/compose_smoke.py
