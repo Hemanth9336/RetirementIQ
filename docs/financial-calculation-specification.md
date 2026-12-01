@@ -51,7 +51,7 @@ Illustration: retire at 60, plan through 62, spend INR 1,000 monthly initially, 
 
 ## Independently derived examples and fixtures
 
-[Reference fixtures](../tests/fixtures/financial-calculation-reference.json) contain baseline normal, boundary, and error cases and a separate proposed drawdown group. For the baseline examples, reference values were generated with 65-place fixed-point arithmetic, finding the monthly factor by bisection and accumulating each month. A separate closed-form calculation cross-checked the corpus and target for every successful baseline case. Invalid-case identifiers describe expected validation behavior for future tests. No production engine exists yet.
+[Reference fixtures](../tests/fixtures/financial-calculation-reference.json) contain baseline normal, boundary, and error cases and a separate proposed drawdown group. For the baseline examples, reference values were generated with 65-place fixed-point arithmetic, finding the monthly factor by bisection and accumulating each month. A separate closed-form calculation cross-checked the corpus and target for every successful baseline case. The [pure engine tests](../tests/test_finance_engine.py) exercise the independent successful fixtures without HTTP. The API tests exercise the invalid fixtures.
 
 | Reference | Scenario | Projected corpus | Required corpus | Funding ratio | Shortfall |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,12 @@ Illustration: retire at 60, plan through 62, spend INR 1,000 monthly initially, 
 
 The blueprint example spans 34 years or 408 months. Its monthly effective return is about 0.797414%, and estimated spending at retirement is INR 253,785.88 monthly or INR 3,045,430.62 annually.
 
+## Annual growth projection
+
+The standalone engine can return the nominal corpus at each completed accumulation year, starting at year one. It uses the same end-of-month contribution rule and full-precision monthly growth as the baseline. Round each displayed amount independently to paise without feeding rounded amounts back into the calculation. A zero horizon returns an empty series. The existing v1 response remains unchanged.
+
 ## Limitations
+
+The 25× target is an expense-based heuristic. Its implied initial withdrawal rate does not establish an approved retirement income estimate from the projected corpus. A retirement income estimate and the separate drawdown model require approved withdrawal, duration and post-retirement assumptions.
 
 Taxes, investment fees, and transaction costs are excluded explicitly. An input return can reflect the user's own net assumption if it is labeled consistently. Pension or annuity payments, EPF/NPS entitlement and tax rules, irregular contributions, changes in spending, and medical shocks are not modeled. Inflation is an assumption about future spending, with no forecast of individual expenses. Constant returns hide volatility, sequencing, and the risk of outliving a finite modeled horizon. Neither model predicts future outcomes or recommends an investment.

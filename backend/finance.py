@@ -5,6 +5,14 @@ from decimal import Context, Decimal, ROUND_HALF_EVEN, localcontext
 
 VERSION = "baseline-25x-v1"
 PAISE = Decimal("0.01")
+MIN_AGE, MAX_AGE = 18, 100
+DECIMAL_LIMITS = {
+    "existing_savings_inr": (Decimal("0"), Decimal("1000000000"), 2),
+    "monthly_contribution_inr": (Decimal("0"), Decimal("100000000"), 2),
+    "monthly_expenses_today_inr": (Decimal("0"), Decimal("100000000"), 2),
+    "annual_return": (Decimal("-0.90"), Decimal("0.30"), 6),
+    "annual_inflation": (Decimal("-0.10"), Decimal("0.25"), 6),
+}
 
 
 @dataclass(frozen=True)
@@ -20,22 +28,39 @@ class Inputs:
     def __post_init__(self):
         for field in ("current_age_years", "retirement_age_years"):
             value = getattr(self, field)
-            if type(value) is not int or not 18 <= value <= 100:
+            if type(value) is not int or not MIN_AGE <= value <= MAX_AGE:
                 raise ValueError(field)
         if self.retirement_age_years < self.current_age_years:
             raise ValueError("retirement_age_years")
-        for field, low, high, scale in (
-            ("existing_savings_inr", "0", "1000000000", 2),
-            ("monthly_contribution_inr", "0", "100000000", 2),
-            ("monthly_expenses_today_inr", "0", "100000000", 2),
-            ("annual_return", "-0.90", "0.30", 6),
-            ("annual_inflation", "-0.10", "0.25", 6),
-        ):
+        for field, (low, high, scale) in DECIMAL_LIMITS.items():
             value = getattr(self, field)
             if not isinstance(value, Decimal) or not value.is_finite():
                 raise ValueError(field)
-            if not Decimal(low) <= value <= Decimal(high) or value.as_tuple().exponent < -scale:
+            if not low <= value <= high or value.as_tuple().exponent < -scale:
                 raise ValueError(field)
+
+
+def _monthly_growth(inputs: Inputs) -> Decimal:
+    return (1 + inputs.annual_return) ** (Decimal(1) / 12)
+
+
+def _advance_year(balance: Decimal, growth: Decimal, contribution: Decimal) -> Decimal:
+    for _ in range(12):
+        balance = balance * growth + contribution
+    return balance
+
+
+def annual_growth_projection(inputs: Inputs) -> tuple[str, ...]:
+    """Return nominal year-end corpus amounts in INR, starting at year one."""
+    with localcontext(Context(prec=65, rounding=ROUND_HALF_EVEN)):
+        growth = _monthly_growth(inputs)
+        balance = inputs.existing_savings_inr
+        balances = []
+        for _ in range(inputs.retirement_age_years - inputs.current_age_years):
+            balance = _advance_year(balance, growth, inputs.monthly_contribution_inr)
+            amount = balance.quantize(PAISE)
+            balances.append(format(amount if amount else amount.copy_abs(), "f"))
+        return tuple(balances)
 
 
 def project(inputs: Inputs) -> dict[str, str | int | None]:
@@ -47,10 +72,10 @@ def project(inputs: Inputs) -> dict[str, str | int | None]:
 
         years = inputs.retirement_age_years - inputs.current_age_years
         months = years * 12
-        growth = (1 + inputs.annual_return) ** (Decimal(1) / 12)
+        growth = _monthly_growth(inputs)
         balance = inputs.existing_savings_inr
-        for _ in range(months):
-            balance = balance * growth + inputs.monthly_contribution_inr
+        for _ in range(years):
+            balance = _advance_year(balance, growth, inputs.monthly_contribution_inr)
         monthly_expenses = inputs.monthly_expenses_today_inr * (1 + inputs.annual_inflation) ** years
         annual_expenses = monthly_expenses * 12
         target = annual_expenses * 25
@@ -81,15 +106,23 @@ def project(inputs: Inputs) -> dict[str, str | int | None]:
         }
 
 
-def compare(baseline: Inputs, field: str, value: int | Decimal) -> dict:
+def compare(
+    baseline: Inputs, field: str, value: int | Decimal, *, include_annual: bool = False,
+) -> dict:
     if field not in {"retirement_age_years", "monthly_contribution_inr", "annual_inflation"}:
         raise ValueError(field)
     if getattr(baseline, field) == value:
         raise ValueError(field)
     variant = replace(baseline, **{field: value})
+    baseline_result = dict[str, object](project(baseline))
+    variant_result = dict[str, object](project(variant))
+    if include_annual:
+        for result, inputs in ((baseline_result, baseline), (variant_result, variant)):
+            result["annual_projection_inr"] = annual_growth_projection(inputs)
+            result["annual_projection_basis"] = "nominal_at_each_year_end"
     return {
-        "baseline": project(baseline),
-        "variant": project(variant),
+        "baseline": baseline_result,
+        "variant": variant_result,
         "changed_field": field,
         "same_retirement_horizon": baseline.retirement_age_years == variant.retirement_age_years,
     }
