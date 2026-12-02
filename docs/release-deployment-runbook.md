@@ -1,6 +1,6 @@
 # RetirementIQ zero-cost deployment runbook
 
-**Status** RELEASE BLOCKED. Reviewed application SHA is aa1f149c27a462b2687adcf0e93b0865c13e8e3b. Workspace eligibility and independent human financial sign-off are pending. An approved documentation descendant may be used only if its diff is documentation-only. External deployment requires separate owner approval.
+**Status** Educational preview live. Independent human financial sign-off remains pending. See the hosted verification below.
 
 ## Workspace verification
 
@@ -24,7 +24,7 @@ Render documents 15-minute idle spin-down, roughly one-minute cold starts, 750 m
 
 ## Hosted verification record
 
-Record run time, tested application SHA, both HTTPS origins and deployment IDs. All hosted observations are pending.
+See the hosted verification below for the deployed revision and both HTTPS origins.
 
 | Area | Pass evidence |
 | --- | --- |
@@ -59,3 +59,9 @@ The mandatory infrastructure target is INR 0 per month. This excludes the owner'
 The next repository action is to review and approve publication of the separate Ship packaging, Automate workflow and final evidence changes, then verify CI on the resulting public SHA. In parallel, finish Render sign-in and obtain independent financial sign-off. Stop before service creation until workspace eligibility and separate deployment approval are recorded. The organizer's eligibility and evaluation requirements remain unverified.
 
 For the limited educational preview only, apply [ADR 0006](adr/0006-educational-preview-release.md) in place of the earlier internal human sign-off provision. The review remains pending. Actual no-card eligibility and hosted verification still apply.
+
+## Hosted educational preview
+
+[Frontend](https://retirementiq-web.onrender.com) · [API readiness](https://retirementiq-api.onrender.com/health/ready) · [OpenAPI](https://retirementiq-api.onrender.com/openapi.json) · [Deployment evidence](../codex-evidence/07-ship/RIQ-E0027-hosted-preview.md)
+
+Both services deployed revision 11032f9. Both service auto-deploys and Blueprint Auto Sync are off. For an approved update, manually deploy a verified commit and repeat readiness, FIN-001, exact-origin CORS and billing checks. The initial deployment has no previous hosted rollback target. Use the [portable prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) during outages. Once a prior deploy exists, select the previous known-good deploy for each service and repeat the smoke checks. [Render free-tier limits](https://render.com/docs/free)

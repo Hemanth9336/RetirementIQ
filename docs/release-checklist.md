@@ -35,4 +35,17 @@ Existing public CI is green. Expanded CI and local engineering workflows are pre
 
 ## Current educational preview gates
 
-[ADR 0006](adr/0006-educational-preview-release.md) governs the educational prerelease and supersedes earlier internal preview gating. Human financial sign-off is pending and remains required for professional or real-decision use. Verify visible disclosures, independent automated references and CI before prerelease publication. Render hosting remains blocked until actual workspace eligibility and quota are verified. The organizer submission gate is separate.
+[ADR 0006](adr/0006-educational-preview-release.md) governs the educational prerelease and supersedes earlier internal preview gating. Human financial sign-off is pending and remains required for professional or real-decision use. Verify visible disclosures, independent automated references and CI before prerelease publication. Render hosting is live under the verified Hobby allowances described below. The organizer submission gate is separate.
+
+## Hosted educational preview status
+
+- [x] Verify both free Render services, provider HTTPS, no payment card and $0.00 billing snapshot.
+- [x] Verify service auto-deploy and Blueprint Auto Sync are off.
+- [x] Verify the financial fixtures, hosted UX, validation, concurrency, no-store, exact CORS and application log sample.
+- [x] Verify deployed-revision CI and inspect the fictional desktop and mobile screenshots.
+- [ ] Hosted rollback exercise awaits a previous deployment. Portable fallback is available.
+- [ ] Actual provider memory usage is unavailable on Free compute.
+- [ ] Independent human financial sign-off remains pending under the educational preview ADR.
+- [ ] Confirm organizer-specific eligibility, cohort deadline, form and final owner approval.
+
+See [hosted verification](../codex-evidence/07-ship/RIQ-E0027-hosted-preview.md).

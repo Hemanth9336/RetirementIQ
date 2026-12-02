@@ -24,3 +24,4 @@ Add one row per task. Link the evidence record containing the sanitized prompt. 
 | RIQ-E0023 | Document | Final evidence and submission audit | [Evidence](08-automate/RIQ-E0023-final-submission-audit.md) | Verified locally; publication pending |
 | RIQ-E0024 | Ship and Automate | Publish and verify the release candidate | [Evidence](07-ship/RIQ-E0024-release-candidate-verification.md) | Expanded CI passed; release draft pending gates |
 | RIQ-E0026 | Ship | Local runtime verification | [Evidence](07-ship/RIQ-E0026-local-runtime-verification.md) | Passed on existing Compose services |
+| RIQ-E0027 | Ship | Deploy and validate the hosted educational preview | [Evidence](07-ship/RIQ-E0027-hosted-preview.md) | Live on Render Free |

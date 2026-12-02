@@ -12,7 +12,7 @@ See the [user guide](docs/user-guide.md) and [financial methodology guide](docs/
 
 ## Screenshots
 
-Local screenshots using fictional data. Hosted screenshots are pending.
+Screenshots use fictional data. [Hosted desktop](docs/screenshots/hosted/desktop.png) · [Hosted mobile](docs/screenshots/hosted/mobile.png).
 
 ![Guest retirement projection using the fictional FIN-001 profile](docs/screenshots/guest-projection.png)
 
@@ -59,11 +59,11 @@ From the repository root run `& .venv/Scripts/python.exe -m pytest`. In frontend
 
 The deterministic model compounds eligible savings and new month-end contributions, adjusts expenses for inflation, and uses 25 times annual retirement expenses as a simplified target. Returns and inflation are fixed assumptions. Estimates are educational and the app does not execute investments. Taxes, fees, pensions, market volatility and post-retirement drawdown are outside the model.
 
-The API sends no-store headers and uses payload-free request logs. Guest financial information is not persisted by the application. Hosted infrastructure logging and retention remain deployment checks.
+The API sends no-store headers and uses payload-free request logs. Guest financial information is not persisted by the application. The hosted application log sample exposed request metadata only. Provider retention follows Render settings and policies.
 
 ## Hosting and scope
 
-**Live application pending.** The planned ₹0 deployment uses Render Static Site and a Free Docker Web Service with provider HTTPS subdomains and exact-origin CORS. Free limits include idle spin-down and workspace quotas. Actual no-card eligibility remains pending. Independent financial review remains pending under the educational preview policy below. See the [deployment runbook](docs/release-deployment-runbook.md).
+**Hosted educational preview.** [Open RetirementIQ](https://retirementiq-web.onrender.com). The [API](https://retirementiq-api.onrender.com/health/ready) runs on Render Free Docker and the frontend uses Render Static Site. Render showed $0.00 in charges with no payment card after deployment. The free API can take about a minute to wake after inactivity. Independent financial review remains pending. See the [hosted verification](codex-evidence/07-ship/RIQ-E0027-hosted-preview.md). See the [deployment runbook](docs/release-deployment-runbook.md).
 
 Accounts, private profiles, persistent scenarios, PostgreSQL, Azure deployment, AI, PDFs and retirement-income estimates are deferred. Annual charts, isolated component coverage and dedicated lint tooling remain future work.
 
@@ -75,4 +75,4 @@ Accounts, private profiles, persistent scenarios, PostgreSQL, Azure deployment, 
 
 RetirementIQ v1.0.0-rc.1 is an educational portfolio preview. Verify assumptions and results independently before making financial decisions. Independent human financial review remains pending. See the [release policy](docs/adr/0006-educational-preview-release.md) for intended use and release gates.
 
-The [v1.0.0-rc.1 educational prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) includes a verified portable package. See the [local runtime evidence](codex-evidence/07-ship/RIQ-E0026-local-runtime-verification.md) for browser verification. Render hosting remains pending actual workspace eligibility.
+The [v1.0.0-rc.1 educational prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) includes a verified portable package. See the [local runtime evidence](codex-evidence/07-ship/RIQ-E0026-local-runtime-verification.md) for browser verification. The hosted preview is live on the verified free workspace.
