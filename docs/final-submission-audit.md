@@ -1,6 +1,6 @@
 # RetirementIQ final submission audit
 
-**Verdict: NOT READY TO SUBMIT. RELEASE BLOCKED.** Technical checks passed within the approved guest scope. The organizer's exact Google Form, challenge window, authorship eligibility and acceptance of sanitized history were not independently verified. The application has no verified live URL; the public source archive was verified as a local two-container fallback, and the GitHub Release remains a draft.
+**Verdict** The educational preview is [live](https://retirementiq-web.onrender.com) and the [educational prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) includes the portable fallback. Competition submission awaits the organizer's official cohort form, deadline, eligibility and the owner's final confirmation.
 
 ## Verified and pending requirements
 
@@ -13,9 +13,9 @@
 | Tests and runnable result | Published workflow passed 109 tests. Final local script passed 101 Pytest, 2 Vitest, strict TypeScript and Vite. Bounded Ruff rules passed. Docker smoke verified both services, proxy, liveness/readiness, FIN-001, annual final balance, comparison and no-store. The final local run did not repeat Chromium; the published run did. |
 | Privacy and approved material | Screened tracked history and pending text for common credentials, workstation paths and private email patterns. Reviewed project content and synthetic demo evidence. A pattern screen and documentation review cannot prove absence of all confidential material. Owner confirms source ownership and absence of employer/customer material before submission. |
 | Guest-first, deterministic comparison, responsive frontend | Implemented and covered by independent fixtures plus published guest and responsive browser checks. No app-level registration, financial persistence, or paid API required. |
-| ₹0 scope, live URL and rollback | Portable local path needs no paid API or cloud dependency. No hosted cost, workspace state, live URL, hosted privacy or rollback is verified. See the [release runbook](release-deployment-runbook.md). |
+| ₹0 scope, live URL and rollback | Portable local path needs no paid API or cloud dependency. The hosted preview passed the synthetic smoke checks on the verified Hobby workspace with no payment card. The initial deploy has no previous hosted rollback target. See the [hosted evidence](../codex-evidence/07-ship/RIQ-E0027-hosted-preview.md). |
 | Public Evidence Pack | Final evidence, portable packaging and expanded automation are published. Expanded CI passed on the package SHA. |
-| Final README and release notes | [README](../README.md) covers guest setup and links the local fallback. [Draft release notes](../CHANGELOG.md) preserve deferred functionality. Educational release candidate assets are attached to an unpublished draft. No release tag exists. |
+| Final README and release notes | [README](../README.md) covers guest setup and links the local fallback. [Release notes](../CHANGELOG.md) preserve deferred functionality. The [published educational prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) includes the source archive and checksum. |
 
 ## Project description
 
@@ -33,15 +33,15 @@ These labels come from the supplied task. Confirm them in the organizer's form b
 | Workshop Attendance Date | Owner to check the attendance confirmation and enter the actual date |
 | Project Title | RetirementIQ – Intelligent Retirement Planning & Financial Simulator |
 | GitHub Repository Link | [RetirementIQ](https://github.com/Hemanth9336/RetirementIQ) |
-| Codex Evidence Pack Link | [Published final pack](https://github.com/Hemanth9336/RetirementIQ/tree/f0e510f8ab3a05db3b82fc9474b4f9e643c141c4/codex-evidence). |
-| Live Project URL / Runnable Release Link | Live URL pending. The [verified portable source archive](https://github.com/Hemanth9336/RetirementIQ/archive/f0e510f8ab3a05db3b82fc9474b4f9e643c141c4.zip) contains the Compose package and passed a fresh-directory smoke. Confirm whether the organizer accepts this fallback. The owner separately requires a public application URL. |
+| Codex Evidence Pack Link | [Public Evidence Pack](https://github.com/Hemanth9336/RetirementIQ/tree/main/codex-evidence). |
+| Live Project URL / Runnable Release Link | [Live educational preview](https://retirementiq-web.onrender.com) and [published portable fallback](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1). |
 
 ## Submission checklist and prioritized gap closure
 
 1. Obtain the organizer's official form and confirm the deadline, eligible development dates, individual entry, sanitized history and runnable fallback terms. Fill the identity and workshop fields privately.
-2. Sign in to Render and verify the actual workspace plan, billing state, available quotas, GitHub access and no-card eligibility. Obtain a qualified independent reviewer's written sign-off on the exact application SHA.
+2. Use the verified Render and billing evidence. Independent human financial sign-off remains pending under the educational preview policy.
 3. Packaging, automation and evidence publication are complete. Retain the candidate SHA, checksum and verified expanded CI link when assembling the final entry.
-4. Give separate deployment approval for the two free services, with auto-deploy off and zero mandatory cost. Verify HTTPS, FIN-001, comparison, errors, privacy and rollback using synthetic inputs. Record real URLs and usage evidence. If hosting is blocked, publish a portable fallback only with approval and organizer confirmation.
-5. Record the demo and hosted screenshots where available. Review links from a signed-out browser. Ask the owner to approve and submit; this audit does not submit the form.
+4. Share the hosted HTTPS demo and the existing portable fallback. Both Render services have automatic deployment disabled.
+5. Review the local captioned demo recording and the hosted screenshots. Confirm the organizer accepts the recording format, then obtain the owner's final submission confirmation.
 
 See the [weighted self-assessment](../codex-evidence/evaluation-mapping.md), [demo script](submission-demo-script.md) and [reviewer packet](reviews/independent-financial-review-packet.md). No numerical evaluation points are claimed. Accounts, persistent scenarios, dashboards with annual charts, retirement income, drawdown, PDF and AI integration remain deferred.

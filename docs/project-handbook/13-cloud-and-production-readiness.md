@@ -1,0 +1,9 @@
+# Cloud deployment and production readiness
+
+The [hosted frontend](https://retirementiq-web.onrender.com) is Render Static Site and the [backend](https://retirementiq-api.onrender.com/health/ready) is a Free Docker Web Service. The provider subdomains use HTTPS. Both are deployed from `11032f9`, a documentation-only successor of the published RC1 application. `VITE_API_BASE_URL` is public build-time config. `ALLOWED_ORIGINS` holds the exact frontend origin and is parsed at backend startup. Render checks `/health/ready`.
+
+Service auto-deploy and Blueprint Auto Sync are off. The Hobby workspace showed a zero-cost billing snapshot and no payment card. Monthly allowances at deployment were 750 instance hours, 5 GB included bandwidth and 500 included pipeline minutes. The provider may suspend service or block new builds when a no-card workspace exhausts allowances. Free Web Service sleeps after inactivity. One natural hosted cold start returned FIN-001 in 14.18 seconds and preserved the form input. See actual [hosted results](../../codex-evidence/07-ship/RIQ-E0027-hosted-preview.md) and [Render’s limits](https://render.com/docs/free).
+
+A six-request warm sample was 277–836 ms including network time. The backend memory allocation is 512 MB. The dashboard hid memory and CPU usage graphs. The authenticated Render connector returned 33 one-minute samples showing 47.6–48.2 MiB and 0.00159–0.00276 CPU cores. These observations establish preview fit at low traffic. A regular production service would need SLOs, measured load, approved infrastructure, incident response and explicit financial governance.
+
+The first deployment only has the live target. The portable RC1 archive and its checksum are the fallback. Once there is a previous compatible hosted revision, consider a measured rollback rehearsal. See the [deployment runbook](../release-deployment-runbook.md) and [operations guide](../operations-runbook.md).

@@ -1,6 +1,6 @@
 # RetirementIQ challenge submission preparation
 
-**Status** The hosted app and screenshots are verified. Organizer cohort details and the final demo recording remain pending. Submit only after owner authorization.
+**Status** The hosted app and screenshots are verified. Organizer cohort details remain pending. A local 3:18 captioned WebM demo was recorded and reviewed. Submit only after owner authorization.
 
 ## Project description
 
@@ -34,7 +34,7 @@ For hosted screenshots, capture the HTTPS landing and fictional form, FIN-001 re
 - Codex Evidence Pack — [Public evidence](https://github.com/Hemanth9336/RetirementIQ/tree/main/codex-evidence).
 - Live Project URL — [Render educational preview](https://retirementiq-web.onrender.com).
 - Runnable fallback — [Educational prerelease v1.0.0-rc.1](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1).
-- Demo — [3:45 recording script](submission-demo-script.md), [desktop screenshot](screenshots/hosted/desktop.png), [mobile screenshot](screenshots/hosted/mobile.png). The final recording remains pending.
+- Demo — [3:45 recording script](submission-demo-script.md), [desktop screenshot](screenshots/hosted/desktop.png), [mobile screenshot](screenshots/hosted/mobile.png). The local captioned recording is prepared. Confirm the organizer’s delivery format before uploading.
 - Email, name, registered email and workshop attendance date — owner-supplied in the official form.
 
 The [official GeeksforGeeks page](https://www.geeksforgeeks.org/build-with-codex) identifies an invite-only program for working software professionals with at least one year of full-time experience, a project submission and a month-long contest. Confirm the owner’s invitation, participation window, exact deadline and form in cohort communications. Independent human financial sign-off is pending under ADR 0006. The owner must expressly confirm before form submission.

@@ -39,12 +39,15 @@ Existing public CI is green. Expanded CI and local engineering workflows are pre
 
 ## Hosted educational preview status
 
+**EDUCATIONAL PREVIEW RELEASE READY.** This limited release remains governed by ADR 0006.
+
 - [x] Verify both free Render services, provider HTTPS, no payment card and $0.00 billing snapshot.
 - [x] Verify service auto-deploy and Blueprint Auto Sync are off.
 - [x] Verify the financial fixtures, hosted UX, validation, concurrency, no-store, exact CORS and application log sample.
 - [x] Verify deployed-revision CI and inspect the fictional desktop and mobile screenshots.
-- [ ] Hosted rollback exercise awaits a previous deployment. Portable fallback is available.
-- [ ] Actual provider memory usage is unavailable on Free compute.
+- [x] Observe an actual cold start and successful FIN-001 projection with retained input.
+- [x] Verify the checksum and availability of the portable fallback. A hosted rollback exercise awaits a previous deployment.
+- [x] Record the provider memory and CPU sample through the Render connector.
 - [ ] Independent human financial sign-off remains pending under the educational preview ADR.
 - [ ] Confirm organizer-specific eligibility, cohort deadline, form and final owner approval.
 

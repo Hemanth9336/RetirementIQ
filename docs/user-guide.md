@@ -29,3 +29,7 @@ These amounts are in nominal rupees at retirement. The input expenses are in tod
 Under **Input to change**, select retirement age, monthly contribution or inflation. Enter one different value and choose **Run comparison**. Changing retirement age changes the valuation date, so each result displays its own future-rupee basis. To clear the current session, reload the page. This returns to the fictional defaults and clears prior results. When the service is unavailable, use the on-screen retry after the backend is ready.
 
 Use the [methodology guide](financial-methodology-guide.md) to understand what the estimate covers. RetirementIQ does not execute investments, provide personalized advice or guarantee outcomes.
+
+## Open the educational preview
+
+Use the [live calculator](https://retirementiq-web.onrender.com) with the fictional example. The free backend may need time to wake after inactivity. Keep the form open and retry if it offers a retry message. Use [Swagger](https://retirementiq-api.onrender.com/docs) only with fictional profiles when demonstrating the API. [Desktop screenshot](screenshots/hosted/desktop.png) · [Mobile screenshot](screenshots/hosted/mobile.png)

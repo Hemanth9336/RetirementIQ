@@ -116,3 +116,7 @@ Use `/health/live` and `/health/ready` and sanitized application logs. Verify ho
 | D-07 | Before optional implementation, approve AI context and fallback, readiness wording, and PDF content and route scope. |
 
 See the [ADR index](adr/README.md) for alternatives and tradeoffs. Design proposals and production readiness remain subject to developer approval and verification.
+
+## Verified hosted topology
+
+[Render Static Site](https://retirementiq-web.onrender.com) calls the [Free Docker API](https://retirementiq-api.onrender.com/health/ready) over HTTPS. Both deployed revision 11032f9. Exact-origin CORS, readiness and manual-only deployments were verified. See the [hosted evidence](../codex-evidence/07-ship/RIQ-E0027-hosted-preview.md) and [handbook diagrams](project-handbook/04-system-architecture.md).

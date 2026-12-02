@@ -76,3 +76,11 @@ Accounts, private profiles, persistent scenarios, PostgreSQL, Azure deployment, 
 RetirementIQ v1.0.0-rc.1 is an educational portfolio preview. Verify assumptions and results independently before making financial decisions. Independent human financial review remains pending. See the [release policy](docs/adr/0006-educational-preview-release.md) for intended use and release gates.
 
 The [v1.0.0-rc.1 educational prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) includes a verified portable package. See the [local runtime evidence](codex-evidence/07-ship/RIQ-E0026-local-runtime-verification.md) for browser verification. The hosted preview is live on the verified free workspace.
+
+## Project handbook and interview preparation
+
+- [Complete project guide](docs/RETIREMENTIQ-COMPLETE-PROJECT-GUIDE.md) and [architecture and engineering handbook](docs/project-handbook/README.md)
+- [Challenges and solutions](docs/project-handbook/09-challenges-and-solutions.md)
+- [Project interview explanations](docs/project-handbook/16-interview-project-explanations.md) and [154 answered questions](docs/project-handbook/17-interview-question-bank.md)
+- [Seven-day mastery plan](docs/project-handbook/20-seven-day-mastery-plan.md) and [quick revision sheet](docs/project-handbook/21-quick-revision-cheat-sheet.md)
+- [Troubleshooting playbook](docs/project-handbook/19-troubleshooting-playbook.md)

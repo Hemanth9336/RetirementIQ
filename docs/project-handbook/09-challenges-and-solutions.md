@@ -1,0 +1,14 @@
+# Verified challenges and solutions
+
+| Observed challenge | Investigation and correction | Verification and lesson |
+| --- | --- | --- |
+| Original Azure/PostgreSQL plan conflicted with the owner’s cost and time boundary | Reviewed dependencies and approved stateless guest scope. Kept old decisions for traceability. | [ADR 0005](../adr/0005-zero-cost-guest-first.md). Cost scope changes affect product contracts. |
+| Private publication history contained workstation and contact information | Stopped publication and created a sanitized public history under the owner’s decision, preserving the separate private checkout. | [Publication gate](../../codex-evidence/06-review/RIQ-E0009-publication-preflight.md) and [sanitized history](../../codex-evidence/06-review/RIQ-E0010-sanitized-publication.md). Untracking a credential or path does not remove old blobs. |
+| Divergent backend work needed reconciliation | Integrated strict schemas, versioned projections and one-change comparison. Rechecked contract, boundaries and guest regressions. | [Candidate evidence](../../codex-evidence/06-review/RIQ-E0016-reconciled-candidate.md). Reconcile against approved behavior before accepting either branch. |
+| Chromium CI runner compatibility | Pinned the runner to Ubuntu 24.04 for Playwright 1.56 and installed browser dependencies. | Commit `609eaca` and [workflow](../../.github/workflows/guest-p0.yml). Browser libraries are part of the environment contract. |
+| Tailwind transitive archive dependency required remediation | Added a targeted npm override and preserved the lockfile. | Commit `7115d7d` and [manifest](../../frontend/package.json). Rebuild and audit after overriding a transitive package. |
+| Local Docker startup could not bind port 8000 | Identified and stopped the obsolete, verified Uvicorn process. Preserved the unrelated PostgreSQL instance. | [Local runtime evidence](../../codex-evidence/07-ship/RIQ-E0026-local-runtime-verification.md). Identify the port owner before stopping anything. |
+| Educational financial approval gate needed explicit scope | Owner approved limited preview policy, verified visible disclosures and kept domain sign-off pending for professional use. | [ADR 0006](../adr/0006-educational-preview-release.md). Record who can change gate policy and where it still applies. |
+| Free cloud hosting introduces availability and fit limits | Verified no-card Hobby workspace and deployed exactly two services with manual changes. Kept a portable asset for continuity. | [Hosted record](../../codex-evidence/07-ship/RIQ-E0027-hosted-preview.md). Dashboard capabilities and charges must be measured separately from application behavior. |
+
+These are eight recorded project challenges. Proposed production incidents and responses appear in the [playbook](19-troubleshooting-playbook.md).
