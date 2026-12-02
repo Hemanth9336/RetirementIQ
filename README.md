@@ -74,3 +74,5 @@ Accounts, private profiles, persistent scenarios, PostgreSQL, Azure deployment, 
 ## Educational preview policy
 
 RetirementIQ v1.0.0-rc.1 is an educational portfolio preview. Verify assumptions and results independently before making financial decisions. Independent human financial review remains pending. See the [release policy](docs/adr/0006-educational-preview-release.md) for intended use and release gates.
+
+The [v1.0.0-rc.1 educational prerelease](https://github.com/Hemanth9336/RetirementIQ/releases/tag/v1.0.0-rc.1) includes a verified portable package. See the [local runtime evidence](codex-evidence/07-ship/RIQ-E0026-local-runtime-verification.md) for browser verification. Render hosting remains pending actual workspace eligibility.
