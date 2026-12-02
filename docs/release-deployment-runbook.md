@@ -57,3 +57,5 @@ The mandatory infrastructure target is INR 0 per month. This excludes the owner'
 | Azure, PostgreSQL and OpenAI API | None are required or provisioned by the application or its delivery configuration. |
 
 The next repository action is to review and approve publication of the separate Ship packaging, Automate workflow and final evidence changes, then verify CI on the resulting public SHA. In parallel, finish Render sign-in and obtain independent financial sign-off. Stop before service creation until workspace eligibility and separate deployment approval are recorded. The organizer's eligibility and evaluation requirements remain unverified.
+
+For the limited educational preview only, apply [ADR 0006](adr/0006-educational-preview-release.md) in place of the earlier internal human sign-off provision. The review remains pending. Actual no-card eligibility and hosted verification still apply.

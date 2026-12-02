@@ -32,3 +32,7 @@ Technical Review can proceed. The historical publication notes above describe th
 ## Automate readiness
 
 Existing public CI is green. Expanded CI and local engineering workflows are prepared and locally checked. Publication and hosted execution of the updated workflow are pending. Recurring tasks and remote deployment triggers are disabled. See the [Automate evidence](../codex-evidence/08-automate/RIQ-E0022-automation-closure.md).
+
+## Current educational preview gates
+
+[ADR 0006](adr/0006-educational-preview-release.md) governs the educational prerelease and supersedes earlier internal preview gating. Human financial sign-off is pending and remains required for professional or real-decision use. Verify visible disclosures, independent automated references and CI before prerelease publication. Render hosting remains blocked until actual workspace eligibility and quota are verified. The organizer submission gate is separate.

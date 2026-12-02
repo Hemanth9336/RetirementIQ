@@ -8,3 +8,5 @@ The guest-first decision in ADR 0005 is owner-approved. Earlier ADRs record the 
 - [ADR 0004 Azure release topology and optional AI adapter](0004-azure-and-optional-ai.md)
 
 - [ADR 0005 Zero-cost guest-first delivery](0005-zero-cost-guest-first.md)
+
+- [ADR 0006 Limited educational preview release policy](0006-educational-preview-release.md)

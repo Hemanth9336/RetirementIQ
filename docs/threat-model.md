@@ -36,3 +36,7 @@ Keep evidence, demos, screenshots, fixtures and staging checks synthetic. Use fi
 | Challenge submission | Missing mandatory artifacts, fabricated claims, or broken access to required evidence. | Owner verifies official submission requirements and approves the package. Pending verification is recorded explicitly. |
 
 At M5, classify findings and assign follow-up. At M6, verify deployed controls using synthetic data. At M7, record approvals, retests, and remaining residual risks. When retention or disclosure obligations are uncertain, obtain qualified privacy or legal review before enabling the affected data flows.
+
+## Educational preview boundary
+
+For v1.0.0-rc.1-only educational distribution, the owner adopted the controls in [ADR 0006](adr/0006-educational-preview-release.md). Independent human sign-off remains pending and still gates professional or real-decision use. Any applicable external requirement takes precedence.

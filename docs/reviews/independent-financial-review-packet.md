@@ -26,3 +26,5 @@ For FIN-001 independently reproduce INR 58,949,977.83 projected corpus, INR 76,1
 - Signature or written confirmation
 
 Keep the signed response private. Record only an approved, sanitized summary in public evidence. Conditional approval leaves the financial gate open until corrections are verified.
+
+The educational preview policy is recorded in [ADR 0006](../adr/0006-educational-preview-release.md). The review remains pending and gates future use intended to guide real financial decisions. Technical checks do not constitute human sign-off.

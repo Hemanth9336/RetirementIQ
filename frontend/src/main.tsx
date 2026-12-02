@@ -146,6 +146,7 @@ function App() {
         </ul></div>}
       </div>
       {networkError && <p className="notice" role="alert">{networkError}</p>}
+      <p><strong>Educational preview.</strong> Explore illustrative scenarios. RetirementIQ does not provide personalized financial or investment advice.</p>
       <p role="status" className="status">{busy ? (busy === 'projection' ? 'Calculating your projection…' : 'Comparing scenarios…') : variant ? 'Comparison ready.' : baseline ? 'Projection ready.' : ''}</p>
       <div className="grid items-start gap-6 md:grid-cols-2">
         <form id="calculator" className="panel" onSubmit={event => void run(event, 'projection')} noValidate>
@@ -185,7 +186,7 @@ function App() {
       </section>}
       <section id="assumptions" className="panel mt-6"><h2>Method and limits</h2>
         <p>The estimated target is 25 times estimated annual spending at retirement. Monthly contributions enter at month-end. The calculator uses the annual return and inflation you enter, with no separate model for taxes, fees, pensions, or market volatility.</p>
-        <p>These projections are educational estimates. Outcomes depend on your assumptions and future conditions.</p>
+        <p>The calculator holds annual return and inflation constant. The 25-times-expenses target is a simplified benchmark. Returns and retirement outcomes are never guaranteed. Independently verify assumptions and results before making financial decisions.</p>
         {baseline && <p className="basis">Calculation version: {baseline.result.calculation_version}</p>}
       </section>
     </main>

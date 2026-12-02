@@ -63,10 +63,14 @@ The API sends no-store headers and uses payload-free request logs. Guest financi
 
 ## Hosting and scope
 
-**Live application pending.** The planned ₹0 deployment uses Render Static Site and a Free Docker Web Service with provider HTTPS subdomains and exact-origin CORS. Free limits include idle spin-down and workspace quotas. Actual no-card eligibility and financial sign-off remain pending. See the [deployment runbook](docs/release-deployment-runbook.md).
+**Live application pending.** The planned ₹0 deployment uses Render Static Site and a Free Docker Web Service with provider HTTPS subdomains and exact-origin CORS. Free limits include idle spin-down and workspace quotas. Actual no-card eligibility remains pending. Independent financial review remains pending under the educational preview policy below. See the [deployment runbook](docs/release-deployment-runbook.md).
 
 Accounts, private profiles, persistent scenarios, PostgreSQL, Azure deployment, AI, PDFs and retirement-income estimates are deferred. Annual charts, isolated component coverage and dedicated lint tooling remain future work.
 
 ## Evidence and license
 
 [Codex Evidence Pack](codex-evidence/README.md) · [MIT License](LICENSE) · [Third-party terms](docs/reviews/publication-license-review.md)
+
+## Educational preview policy
+
+RetirementIQ v1.0.0-rc.1 is an educational portfolio preview. Verify assumptions and results independently before making financial decisions. Independent human financial review remains pending. See the [release policy](docs/adr/0006-educational-preview-release.md) for intended use and release gates.
